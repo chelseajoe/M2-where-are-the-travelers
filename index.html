@@ -379,7 +379,7 @@ dialog::backdrop { background: rgba(20, 4, 40, .6); }
           <g transform="translate(150 215)"><rect x="-5" y="10" width="10" height="20" fill="#A0522D"/><polygon points="0,-38 -24,12 24,12" fill="var(--forest)"/></g>
           <g transform="translate(205 178)"><rect x="-5" y="12" width="10" height="20" fill="#A0522D"/><circle r="24" cy="-4" fill="#2BD15A"/></g>
           <g transform="translate(272 170)"><rect x="-5" y="10" width="10" height="20" fill="#A0522D"/><polygon points="0,-40 -26,12 26,12" fill="var(--forest)"/></g>
-          <g transform="translate(337 195)"><rect x="-5" y="12" width="10" height="20" fill="#A0522D"/><circle r="24" cy="-4" fill="#FF5BD8"/></g>
+          <g transform="translate(337 195)"><rect x="-5" y="12" width="10" height="20" fill="#A0522D"/><circle r="24" cy="-4" fill="#2BD15A"/></g>
           <g transform="translate(372 258)"><rect x="-5" y="10" width="10" height="20" fill="#A0522D"/><polygon points="0,-34 -22,12 22,12" fill="var(--forest)"/></g>
           <g transform="translate(140 292)"><rect x="-5" y="12" width="10" height="18" fill="#A0522D"/><circle r="22" cy="-2" fill="#2BD15A"/></g>
           <g transform="translate(330 310)"><rect x="-5" y="10" width="10" height="18" fill="#A0522D"/><polygon points="0,-32 -22,12 22,12" fill="var(--forest)"/></g>
@@ -809,13 +809,13 @@ function sceneArt(key, W) {
     for (let x = 400; x < W; x += 900 + r() * 400) { const y = GROUND - 70; s += `<g transform="translate(${x} ${y})" stroke="#000" stroke-width="4" stroke-linejoin="round"><path d="M-34 0 Q0 22 34 0 Z" fill="#FF7A1A"/><line x1="0" y1="2" x2="0" y2="-34"/><polygon points="2,-34 2,-6 26,-8" fill="#FFFFFF"/></g>`; }
   } else if (key === 'river') {
     s += `<path d="${wave(-60, W + 60, 330, 60, 260, r)} L${W + 60} ${GROUND} L-60 ${GROUND} Z" fill="#5FD83F" stroke="#000" stroke-width="6"/>`;
-    for (let x = 80; x < W; x += 170 + r() * 160) { const y = 330 + r() * 20; s += `<g transform="translate(${x} ${y})" stroke="#000" stroke-width="4"><rect x="-5" y="0" width="10" height="26" fill="#A0522D"/><circle cy="-8" r="${18 + r() * 8}" fill="${r() > .8 ? '#FF5BD8' : '#16A34A'}"/></g>`; }
+    for (let x = 80; x < W; x += 170 + r() * 160) { const y = 330 + r() * 20; s += `<g transform="translate(${x} ${y})" stroke="#000" stroke-width="4"><rect x="-5" y="0" width="10" height="26" fill="#A0522D"/><circle cy="-8" r="${18 + r() * 8}" fill="${r() > .8 ? '#2BD15A' : '#16A34A'}"/></g>`; }
     s += `<path d="M-60 ${GROUND - 95} ${wave(-60, W + 60, GROUND - 95, 8, 120, r).slice(String(`M-60 ${GROUND - 95}`).length)} L${W + 60} ${GROUND + 20} L-60 ${GROUND + 20} Z" fill="#2E6BFF" stroke="#000" stroke-width="6"/>`;
     for (let x = 30; x < W; x += 110 + r() * 90) { const y = GROUND - 70 + r() * 60; s += `<path d="M${x} ${y} h${40 + r() * 50}" stroke="#9FE6FF" stroke-width="5" stroke-linecap="round"/><path d="M${x + 70} ${y - 10} l10 10 l-10 10" fill="none" stroke="#9FE6FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`; }
     for (let x = 520; x < W; x += 820 + r() * 400) { s += `<g transform="translate(${x} ${GROUND - 48})" stroke="#000" stroke-width="4" stroke-linejoin="round"><path d="M-40 0 Q0 24 40 0 Z" fill="#FF7A1A"/><line x1="0" y1="2" x2="0" y2="-38"/><polygon points="2,-38 2,-6 30,-10" fill="#FFE53B"/></g>`; }
   } else if (key === 'forest') {
     const tree = (x, base, h, back) => {
-      const col = r() > .86 ? '#FF5BD8' : back ? '#0E7A35' : (r() > .5 ? '#16A34A' : '#2BD15A');
+      const col = r() > .86 ? '#22B04B' : back ? '#0E7A35' : (r() > .5 ? '#16A34A' : '#2BD15A');
       if (r() > .5) return `<g stroke="#000" stroke-width="5" stroke-linejoin="round"><rect x="${x - 9}" y="${base - 40}" width="18" height="44" fill="#A0522D"/><polygon points="${x},${base - h} ${x - 60},${base - h * .45} ${x + 60},${base - h * .45}" fill="${col}"/><polygon points="${x},${base - h * .8} ${x - 72},${base - 36} ${x + 72},${base - 36}" fill="${col}"/></g>`;
       const rr = h * .32;
       return `<g stroke="#000" stroke-width="5"><rect x="${x - 10}" y="${base - 60}" width="20" height="64" fill="#A0522D"/><circle cx="${x - rr * .55}" cy="${base - h * .55}" r="${rr * .8}" fill="${col}"/><circle cx="${x + rr * .55}" cy="${base - h * .55}" r="${rr * .8}" fill="${col}"/><circle cx="${x}" cy="${base - h * .75}" r="${rr}" fill="${col}"/></g>`;
