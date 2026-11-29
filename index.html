@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where are the Travelers?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Comic+Neue:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky-a: #FF3FCF; --sky-b: #A64DFF; --sky-c: #2FD8FF;
+  --paper: #FFFFFF; --paper-2: #FFF0FB; --text: #150826; --muted: #5B4A75; --ink: #000000;
+  --yellow: #FFE53B; --hot: #FF2E88; --good-bg: #DFFFD0; --bad-bg: #FFE0EA; --line: #E6CDEB;
+  --btn: #000000; --btn-text: #FFFFFF;
+  --ocean-a: #2FD8FF; --ocean-b: #7B5CFF; --land: #7CE04A; --land-dark: #4FB82A;
+  --lake: #3FD3FF; --river: #2E6BFF; --forest: #16A34A; --forest-ground: #5FD83F; --desert: #FFB938; --dune: #FF8A1F;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sky-a: #6A1290; --sky-b: #26115A; --sky-c: #0B5574;
+    --paper: #1E1236; --paper-2: #2B1A4A; --text: #F7EEFF; --muted: #CDBAF0; --line: #45306B;
+    --btn: #FFE53B; --btn-text: #000000; --good-bg: #183A22; --bad-bg: #4A1830;
+    --ocean-a: #137E9E; --ocean-b: #3D2C8E; --land: #61BE38; --land-dark: #449A22;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --sky-a: #6A1290; --sky-b: #26115A; --sky-c: #0B5574;
+  --paper: #1E1236; --paper-2: #2B1A4A; --text: #F7EEFF; --muted: #CDBAF0; --line: #45306B;
+  --btn: #FFE53B; --btn-text: #000000; --good-bg: #183A22; --bad-bg: #4A1830;
+  --ocean-a: #137E9E; --ocean-b: #3D2C8E; --land: #61BE38; --land-dark: #449A22;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { height: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; min-height: 100%; color: var(--text); background: linear-gradient(172deg, var(--sky-a) 0%, var(--sky-b) 52%, var(--sky-c) 100%) fixed; background-color: var(--sky-b);
+  font: 400 21px/1.45 "Comic Neue", "Comic Sans MS", "Comic Relief", sans-serif; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
+.hand { font-family: Chewy, "Comic Sans MS", cursive; font-weight: 400; letter-spacing: .02em; }
+.pix { font-family: Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-weight: 600; }
+.outline-text { color: #FFFFFF; -webkit-text-stroke: 2px #000; paint-order: stroke fill; text-shadow: 4px 4px 0 #000; }
+.wobbly { border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px; }
+
+.title { margin: 0; font-size: clamp(26px, 3.3vw, 46px); line-height: 1.25; white-space: nowrap; transform: rotate(-1deg); }
+header.top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; padding: 14px 22px 10px; }
+.menu { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; background: var(--paper); border: 4px solid #000; border-radius: 999px; padding: 6px 8px; box-shadow: 5px 5px 0 #000; }
+.seg { display: inline-flex; gap: 2px; background: var(--paper-2); border: 3px solid #000; border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: none; color: var(--text); padding: 5px 14px; border-radius: 999px; font: 600 17px Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; }
+.seg button[aria-pressed="true"] { background: var(--yellow); color: #000; box-shadow: inset 0 0 0 3px #000; }
+.map-pick { display: inline-flex; align-items: center; gap: 6px; }
+.map-pick label { font: 600 16px Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; color: var(--muted); padding-left: 4px; }
+.map-pick select { padding: 4px 12px; border: 3px solid #000; background: var(--paper-2); border-radius: 999px; font: 600 16px Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; max-width: 200px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 3px solid #000; background: var(--paper); color: var(--text); padding: 7px 18px; font: 600 17px Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; box-shadow: 3px 3px 0 #000; border-radius: 999px; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+.btn.primary { background: var(--btn); color: var(--btn-text); }
+.btn.yellow { background: var(--yellow); color: #000; }
+.btn.hot { background: var(--hot); color: #FFFFFF; }
+.btn.small { padding: 4px 13px; font-size: 15px; }
+.menu .btn { box-shadow: none; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.note { font-size: 17px; color: var(--muted); }
+.status { margin: 0 22px 10px; padding: 8px 14px; background: var(--paper); border: 3px solid #000; border-radius: 12px; font-size: 17px; }
+.status[hidden] { display: none; }
+
+main.layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(330px, 1fr); gap: 22px; padding: 6px 22px 26px; align-items: start; }
+.board-wrap { position: relative; border: 5px solid #000; background: var(--ocean-b); box-shadow: 8px 8px 0 #000; overflow: hidden; border-radius: 28px; }
+#board { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.scene-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.scene-scroll[hidden] { display: none; }
+#scene { display: block; user-select: none; -webkit-user-select: none; }
+.scene-ui { position: absolute; inset: 0; pointer-events: none; }
+.scene-ui[hidden] { display: none; }
+.scene-ui > * { pointer-events: auto; }
+.scene-back { position: absolute; left: 14px; top: 12px; }
+.scene-title { position: absolute; left: 50%; top: 4px; transform: translateX(-50%) rotate(-2deg); margin: 0; font-size: 40px; pointer-events: none; white-space: nowrap; }
+.scroll-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 54px; height: 54px; padding: 0; font-size: 20px; border-radius: 50%; }
+.scroll-btn.left { left: 12px; } .scroll-btn.right { right: 12px; }
+.panel { background: var(--paper); border: 5px solid #000; box-shadow: 8px 8px 0 #000; padding: 20px 22px 22px; min-height: 420px; border-radius: 28px; }
+
+svg :focus { outline: none; }
+.zone-hit { fill: transparent; cursor: pointer; }
+.zone-hit:focus-visible { stroke: var(--yellow); stroke-width: 7; stroke-dasharray: 16 12; }
+.zone-sel { fill: none; stroke: #FFFFFF; stroke-width: 7; stroke-dasharray: 18 12; pointer-events: none; }
+.token { cursor: pointer; }
+.token.dragging { cursor: grabbing; }
+.token .ring { fill: #FFFFFF; stroke: #000; stroke-width: 4; }
+.token:focus-visible .ring { stroke: var(--hot); stroke-width: 6; }
+.token .emoji { text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.token .more { font: 700 16px Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; fill: #000; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pulse { fill: none; stroke: var(--yellow); stroke-width: 7; animation: pulse 1.3s ease-out infinite; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+@keyframes pulse { from { opacity: .95; transform: scale(1); } to { opacity: 0; transform: scale(1.75); } }
+.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }
+.visitor { cursor: pointer; }
+.visitor:focus-visible .tag { stroke: var(--hot); stroke-width: 6; }
+.bob { animation: bob 0.9s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+@media (prefers-reduced-motion: reduce) { .pulse, .bob { animation: none; } .shake { animation: none; } }
+
+/* panel content */
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.progress { display: flex; gap: 6px; flex-wrap: wrap; }
+.progress span { font-size: 24px; line-height: 1; color: #E9DDF2; -webkit-text-stroke: 2px #000; paint-order: stroke fill; }
+.progress span.done { color: var(--yellow); }
+.progress span.now { color: var(--hot); }
+.who { display: flex; align-items: center; gap: 16px; }
+.avatar { width: 96px; height: 96px; flex: none; border-radius: 50%; border: 4px solid #000; background: #FFFFFF; display: grid; place-items: center; font-size: 56px; overflow: hidden; box-shadow: 4px 4px 0 #000; }
+.avatar img { width: 84%; height: 84%; object-fit: contain; }
+.who h2 { margin: 0; font-size: 34px; line-height: 1.15; }
+.bubble { position: relative; margin: 18px 0 14px; background: var(--paper-2); border: 4px solid #000; padding: 14px 18px; font-size: 22px; line-height: 1.4; border-radius: 22px; }
+.bubble p { margin: 0 0 4px; }
+.bubble p:last-child { margin: 0; }
+.bubble::before { content: ""; position: absolute; left: 34px; top: -22px; width: 26px; height: 22px; background: #000; clip-path: polygon(0 100%, 30% 0, 100% 100%); }
+.bubble.hidden-words, .bubble.hidden-words * { color: transparent !important; background: none !important; user-select: none; }
+.bubble.hidden-words::after { content: "Listen!"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-family: Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: 24px; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.ask { font-size: 21px; margin: 4px 0 12px; }
+.timer { font-size: 22px; min-width: 2ch; display: inline-block; text-align: right; }
+.result { padding: 12px 16px; margin: 10px 0 14px; border: 4px solid #000; border-radius: 18px; }
+.result.good { background: var(--good-bg); }
+.result.bad { background: var(--bad-bg); }
+.result h3 { margin: 0 0 4px; font-size: 22px; }
+.strip { font-size: 22px; background: var(--paper); border: 3px dashed #000; border-radius: 12px; padding: 8px 14px; }
+.teams { margin-top: 18px; border-top: 3px dashed var(--line); padding-top: 12px; }
+.teams-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.team { border: 3px solid #000; border-radius: 14px; padding: 6px 8px; text-align: center; background: var(--paper-2); }
+.team .name { font-size: 13px; color: var(--muted); }
+.team .score { font-size: 34px; line-height: 1.1; }
+.team .pm { display: flex; justify-content: center; gap: 6px; margin-top: 2px; }
+.team .pm button { width: 36px; height: 30px; border-radius: 8px; border: 3px solid #000; background: var(--paper); font-family: Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; }
+.frames { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+.frames li { font-size: 22px; background: var(--paper-2); border: 3px solid #000; border-radius: 12px; padding: 6px 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+.chip { border: 3px solid #000; border-radius: 999px; padding: 1px 12px; font-size: 19px; background: var(--paper); }
+.place-list { display: grid; gap: 10px; margin-top: 12px; }
+.place-row { display: flex; align-items: center; gap: 14px; text-align: left; width: 100%; border: 4px solid #000; padding: 8px 14px; background: var(--paper-2); box-shadow: 4px 4px 0 #000; border-radius: 18px; }
+.place-row .dot { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #000; flex: none; }
+.place-row .nm { font-size: 26px; margin-right: auto; }
+.place-row .ct { font-family: Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: 20px; }
+.back { border: 0; background: none; padding: 0; color: var(--muted); font-family: Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: 15px; margin-bottom: 10px; }
+.place-title { display: flex; align-items: center; gap: 12px; }
+.place-title h2 { margin: 0; font-size: 36px; }
+.def { font-size: 22px; color: var(--muted); margin: 4px 0 14px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.tile { border: 3px solid #000; background: var(--paper-2); padding: 8px 4px 6px; display: grid; justify-items: center; gap: 4px; border-radius: 14px; box-shadow: 3px 3px 0 #000; }
+.tile .avatar { width: 68px; height: 68px; font-size: 38px; box-shadow: none; border-width: 3px; }
+.tile .nm { font-size: 19px; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.tile { color: #150826; }
+.gallery .tile:nth-child(4n+1) { background: #FFE0F4; }
+.gallery .tile:nth-child(4n+2) { background: #DDF4FF; }
+.gallery .tile:nth-child(4n+3) { background: #FFF6B8; }
+.gallery .tile:nth-child(4n+4) { background: #DFFFD6; }
+.tile:hover { transform: translateY(-2px) rotate(-1deg); }
+.who h2, .place-title h2 { letter-spacing: .02em; }
+.panel h2.hand { line-height: 1.15; }
+.bubble { background: #FFF6FD; color: #150826; }
+.result.good { color: inherit; }
+.empty { border: 3px dashed var(--line); border-radius: 16px; padding: 20px; text-align: center; color: var(--muted); }
+.going { font-size: 21px; margin: 4px 0 0; color: var(--muted); }
+.row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.avatar svg { width: 100%; height: 100%; display: block; }
+.card-lines p { margin: 0 0 4px; padding-left: 1.6em; text-indent: -1.6em; }
+.card-lines .n { display: inline-block; width: 1.6em; text-indent: 0; font-family: Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: .7em; vertical-align: .1em; }
+.card-lines strong { font-weight: 700; background: linear-gradient(transparent 62%, var(--yellow) 62%); color: inherit; padding: 0 2px; }
+.card-lines .gap { color: var(--muted); }
+.card-lines .ticks { display: flex; flex-wrap: wrap; gap: 4px 14px; padding-left: 1.6em; text-indent: 0; }
+.card-lines .tick.on { font-weight: 700; }
+.chal { margin: 10px 0 0; padding-left: 1.6em; text-indent: -1.6em; }
+.chal .n { display: inline-block; width: 1.6em; text-indent: 0; }
+.chal strong { font-weight: 700; background: linear-gradient(transparent 62%, var(--yellow) 62%); padding: 0 2px; }
+.bubble .mystery { margin-top: 4px; padding-left: 1.6em; text-indent: -1.6em; color: var(--muted); }
+.bubble .mystery .n { display: inline-block; width: 1.6em; text-indent: 0; font-family: Fredoka, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: .7em; }
+.bubble .card-lines { font-size: 22px; }
+.tcard { background: #FFFFFF; color: #150826; border: 4px solid #000; border-radius: 18px; padding: 12px 14px 14px; font-size: 19px; line-height: 1.45; box-shadow: 5px 5px 0 #000; }
+.tcard .card-lines .gap { color: #8A7AA0; }
+.tcard-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.tcard-title { font-size: 28px; color: #FFFFFF; -webkit-text-stroke: 1.5px #000; paint-order: stroke fill; text-shadow: 3px 3px 0 #000; }
+.tcard .note { color: #5B4A75; }
+.tab { display: inline-block; border: 3px solid #000; border-radius: 10px; padding: 1px 12px; font-size: 16px; margin: 10px 0 8px; background: #FFFFFF; }
+.draw-box { border: 4px solid #000; border-radius: 14px; height: 260px; display: grid; place-items: center; padding: 10px; background: #FFFFFF; font-size: 90px; }
+.draw-box img, .draw-box svg { max-width: 100%; max-height: 236px; height: 236px; object-fit: contain; }
+.preview-lines .card-lines p { font-size: 18px; }
+
+/* dialogs */
+dialog { border: 5px solid #000; padding: 0; background: var(--paper); color: var(--text); width: min(980px, calc(100vw - 24px)); max-height: calc(100vh - 24px); box-shadow: 10px 10px 0 #000; border-radius: 24px; }
+dialog.narrow { width: min(520px, calc(100vw - 24px)); }
+dialog::backdrop { background: rgba(20, 4, 40, .6); }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 3px solid #000; position: sticky; top: 0; background: var(--paper); z-index: 1; }
+.dlg-head h2 { margin: 0; font-size: 28px; }
+.dlg-body { padding: 16px 20px 22px; }
+.dlg-body h3 { margin: 18px 0 6px; font-size: 18px; }
+.dlg-body h3:first-child { margin-top: 0; }
+.field { display: grid; gap: 4px; margin-bottom: 12px; }
+.field label, .field .lbl { font-size: 18px; }
+.field input[type=text], .field textarea, .field select, .blank-grid input, .map-row input, #newMapName { width: 100%; border: 3px solid #000; border-radius: 10px; padding: 6px 10px; background: var(--paper-2); font-size: 20px; }
+.dest-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.dest-pick button { border: 3px solid #000; border-radius: 12px; padding: 4px 12px; background: var(--paper-2); display: inline-flex; align-items: center; gap: 8px; font-size: 20px; box-shadow: 3px 3px 0 #000; }
+.dest-pick button[aria-pressed="true"] { background: var(--yellow); color: #000; }
+.dest-pick .dot { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #000; }
+.editor { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; }
+.crop-box { position: relative; background: repeating-conic-gradient(var(--paper-2) 0 25%, var(--paper) 0 50%) 0 0 / 22px 22px; border: 3px solid #000; border-radius: 12px; overflow: hidden; display: grid; place-items: center; min-height: 240px; }
+.crop-box canvas { max-width: 100%; display: block; touch-action: none; cursor: crosshair; }
+.token-preview { display: flex; align-items: center; gap: 14px; margin: 12px 0; }
+.token-preview canvas { width: 120px; height: 120px; border-radius: 50%; border: 4px solid #000; background: #FFFFFF; flex: none; }
+.blank-grid { display: grid; grid-template-columns: minmax(7.5em, .9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px 8px; align-items: center; font-size: 17px; }
+.blank-grid .lbl { line-height: 1.1; }
+.blank-grid input { min-width: 0; font-size: 18px; }
+.blank-grid .span2 { grid-column: span 2; }
+.preview-lines { background: var(--paper-2); border: 3px dashed #000; border-radius: 12px; padding: 8px 12px; font-size: 19px; }
+.preview-lines p { margin: 0; }
+.check { display: flex; align-items: center; gap: 10px; font-size: 18px; margin: 8px 0 12px; }
+.check input { width: 22px; height: 22px; }
+.map-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.map-row input { flex: 1; min-width: 0; }
+.lightbox img { display: block; max-width: 100%; max-height: 74vh; margin: 0 auto; border-radius: 10px; border: 3px solid #000; }
+
+@media (max-width: 960px) {
+  .menu { border-radius: 24px; }
+  main.layout { grid-template-columns: 1fr; }
+  .panel { min-height: 0; }
+  .editor { grid-template-columns: 1fr; }
+  .scene-title { font-size: 28px; top: 54px; }
+}
+</style>
+<style>
+.hint { background: var(--paper-2); border: 3px dashed #000; border-radius: 14px; padding: 8px 12px; margin: 10px 0 0; }
+.class-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.class-row input, #newClassName { flex: 1; min-width: 0; width: 100%; border: 3px solid #000; border-radius: 12px; padding: 6px 10px; background: var(--paper-2); font-size: 19px; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><clipPath id="clip-20"><circle r="17"/></clipPath><clipPath id="clip-22"><circle r="19"/></clipPath><clipPath id="clip-24"><circle r="21"/></clipPath><clipPath id="clip-26"><circle r="23"/></clipPath><clipPath id="clip-30"><circle r="27"/></clipPath>
+<!-- LILY: lake -->
+<symbol id="char-lily" viewBox="0 0 200 290">
+ <g stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M50 84 Q46 26 100 24 Q154 26 150 84 L156 160 Q142 172 128 150 L126 104 L74 104 L72 150 Q58 172 44 160 Z" fill="#9B5CFF"/>
+  <path d="M85 210 L85 262" stroke="#000" stroke-width="20" fill="none"/><path d="M85 210 L85 262" stroke="#FFD3B0" stroke-width="11" fill="none"/>
+  <path d="M115 210 L115 262" stroke="#000" stroke-width="20" fill="none"/><path d="M115 210 L115 262" stroke="#FFD3B0" stroke-width="11" fill="none"/>
+  <ellipse cx="80" cy="270" rx="17" ry="10" fill="#FF5BD8"/><ellipse cx="120" cy="270" rx="17" ry="10" fill="#FF5BD8"/>
+  <path d="M74 132 Q100 124 126 132 L148 216 Q100 228 52 216 Z" fill="#3FD3FF"/>
+  <path d="M62 196 q10 -8 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M76 140 L52 192" stroke="#000" stroke-width="20" fill="none"/><path d="M76 140 L52 192" stroke="#FFD3B0" stroke-width="11" fill="none"/>
+  <path d="M124 140 L148 192" stroke="#000" stroke-width="20" fill="none"/><path d="M124 140 L148 192" stroke="#FFD3B0" stroke-width="11" fill="none"/>
+  <path d="M82 132 L92 162 M118 132 L108 162" fill="none" stroke-width="3"/>
+  <rect x="86" y="158" width="28" height="20" rx="4" fill="#3A3A4A"/><circle cx="100" cy="168" r="6" fill="#9FE6FF" stroke-width="3"/>
+  <circle cx="100" cy="80" r="46" fill="#FFD3B0"/>
+  <path d="M56 74 Q66 32 100 34 Q134 32 144 74 Q124 56 108 64 Q96 50 80 62 Q68 58 56 74 Z" fill="#9B5CFF"/>
+  <g transform="translate(138 44)"><circle r="7" cx="0" cy="-9" fill="#FF5BD8" stroke-width="3"/><circle r="7" cx="9" cy="0" fill="#FF5BD8" stroke-width="3"/><circle r="7" cx="0" cy="9" fill="#FF5BD8" stroke-width="3"/><circle r="7" cx="-9" cy="0" fill="#FF5BD8" stroke-width="3"/><circle r="5" fill="#FFE53B" stroke-width="3"/></g>
+  <ellipse cx="82" cy="84" rx="12" ry="15" fill="#FFFFFF" stroke-width="4"/><ellipse cx="118" cy="84" rx="12" ry="15" fill="#FFFFFF" stroke-width="4"/>
+  <circle cx="84" cy="88" r="7" fill="#000" stroke="none"/><circle cx="120" cy="88" r="7" fill="#000" stroke="none"/>
+  <circle cx="86" cy="85" r="2.5" fill="#FFFFFF" stroke="none"/><circle cx="122" cy="85" r="2.5" fill="#FFFFFF" stroke="none"/>
+  <ellipse cx="68" cy="104" rx="8" ry="4.5" fill="#FF8BC8" stroke="none"/><ellipse cx="132" cy="104" rx="8" ry="4.5" fill="#FF8BC8" stroke="none"/>
+  <path d="M90 106 Q100 116 110 106" fill="none" stroke-width="4"/>
+ </g>
+</symbol>
+
+
+<!-- JACK: desert -->
+<symbol id="char-jack" viewBox="0 0 200 290">
+ <g stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="146" y="112" width="26" height="150" rx="13" fill="#FF7A1A" transform="rotate(14 159 187)"/>
+  <path d="M146 150 l10 60" stroke="#FFE53B" stroke-width="6" fill="none" transform="rotate(14 159 187)"/>
+  <path d="M86 222 L86 260" stroke="#000" stroke-width="20" fill="none"/><path d="M86 222 L86 260" stroke="#F1C27D" stroke-width="11" fill="none"/>
+  <path d="M114 222 L114 260" stroke="#000" stroke-width="20" fill="none"/><path d="M114 222 L114 260" stroke="#F1C27D" stroke-width="11" fill="none"/>
+  <path d="M64 262 h34 v8 q0 6 -6 6 h-30 q-8 0 -8 -6 q0 -8 10 -8 Z" fill="#FFFFFF"/><path d="M102 262 h34 q10 0 10 8 q0 6 -8 6 h-30 q-6 0 -6 -6 Z" fill="#FFFFFF"/>
+  <path d="M70 198 L130 198 L134 226 L104 226 L100 212 L96 226 L66 226 Z" fill="#2E6BFF"/>
+  <path d="M72 132 Q100 124 128 132 L132 202 L68 202 Z" fill="#FFE53B"/>
+  <path d="M86 158 l14 -10 l14 10 l-14 10 Z" fill="#FF5BD8" stroke-width="3"/>
+  <path d="M74 140 L52 188" stroke="#000" stroke-width="20" fill="none"/><path d="M74 140 L52 188" stroke="#F1C27D" stroke-width="11" fill="none"/>
+  <path d="M126 140 L150 184" stroke="#000" stroke-width="20" fill="none"/><path d="M126 140 L150 184" stroke="#F1C27D" stroke-width="11" fill="none"/>
+  <rect x="36" y="176" width="18" height="34" rx="5" fill="#45E3FF"/><rect x="39" y="168" width="12" height="9" rx="2" fill="#2E6BFF" stroke-width="4"/>
+  <circle cx="100" cy="82" r="46" fill="#F1C27D"/>
+  <path d="M56 66 Q58 26 100 26 Q142 26 144 66 Z" fill="#E63946"/>
+  <path d="M120 64 Q156 58 168 68 Q150 76 122 72 Z" fill="#E63946"/>
+  <circle cx="100" cy="28" r="5" fill="#FFFFFF" stroke-width="3"/>
+  <rect x="68" y="78" width="28" height="20" rx="8" fill="#1A1A1A"/><rect x="104" y="78" width="28" height="20" rx="8" fill="#1A1A1A"/>
+  <path d="M96 84 H104" stroke-width="4"/>
+  <path d="M74 84 l6 -3 M110 84 l6 -3" stroke="#FFFFFF" stroke-width="3"/>
+  <ellipse cx="66" cy="108" rx="7" ry="4" fill="#FF8BC8" stroke="none"/><ellipse cx="134" cy="108" rx="7" ry="4" fill="#FF8BC8" stroke="none"/>
+  <path d="M84 108 Q100 128 116 108 Z" fill="#7A1F2B" stroke-width="4"/>
+ </g>
+</symbol>
+
+<!-- LEO: forest -->
+<symbol id="char-leo" viewBox="0 0 200 290">
+ <g stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="54" y="128" width="92" height="92" rx="22" fill="#16A34A"/>
+  <path d="M150 182 L190 160 L190 204 Z" fill="#FFF7A0" stroke="none" opacity=".85"/>
+  <path d="M86 218 L86 256" stroke="#000" stroke-width="22" fill="none"/><path d="M86 218 L86 256" stroke="#2B3A67" stroke-width="13" fill="none"/>
+  <path d="M114 218 L114 256" stroke="#000" stroke-width="22" fill="none"/><path d="M114 218 L114 256" stroke="#2B3A67" stroke-width="13" fill="none"/>
+  <path d="M66 252 h32 v14 q0 6 -6 6 h-30 q-8 0 -8 -6 q0 -14 12 -14 Z" fill="#6B3A1C"/><path d="M102 252 h32 q12 0 12 14 q0 6 -8 6 h-30 q-6 0 -6 -6 Z" fill="#6B3A1C"/>
+  <path d="M72 132 Q100 124 128 132 L132 222 L68 222 Z" fill="#E63946"/>
+  <path d="M72 158 H128 M70 184 H130 M86 134 V222 M114 134 V222" stroke="#7A1F2B" stroke-width="4"/>
+  <path d="M74 140 L52 190" stroke="#000" stroke-width="20" fill="none"/><path d="M74 140 L52 190" stroke="#FFE0C4" stroke-width="11" fill="none"/>
+  <path d="M126 140 L146 182" stroke="#000" stroke-width="20" fill="none"/><path d="M126 140 L146 182" stroke="#FFE0C4" stroke-width="11" fill="none"/>
+  <rect x="140" y="174" width="16" height="22" rx="4" fill="#FFE53B" transform="rotate(-62 148 185)"/>
+  <circle cx="100" cy="82" r="46" fill="#FFE0C4"/>
+  <path d="M52 80 Q46 44 76 36 Q86 20 104 28 Q124 18 134 38 Q156 46 148 80 Q138 62 120 66 Q110 54 98 64 Q84 54 74 66 Q60 64 52 80 Z" fill="#E8822A"/>
+  <ellipse cx="82" cy="88" rx="11" ry="13" fill="#FFFFFF" stroke-width="4"/><ellipse cx="118" cy="88" rx="11" ry="13" fill="#FFFFFF" stroke-width="4"/>
+  <circle cx="83" cy="92" r="6.5" fill="#2E6BFF" stroke="none"/><circle cx="119" cy="92" r="6.5" fill="#2E6BFF" stroke="none"/>
+  <circle cx="83" cy="92" r="3" fill="#000" stroke="none"/><circle cx="119" cy="92" r="3" fill="#000" stroke="none"/>
+  <circle cx="85" cy="89" r="2" fill="#FFFFFF" stroke="none"/><circle cx="121" cy="89" r="2" fill="#FFFFFF" stroke="none"/>
+  <g fill="#D98A5B" stroke="none"><circle cx="72" cy="104" r="2"/><circle cx="78" cy="108" r="2"/><circle cx="122" cy="108" r="2"/><circle cx="128" cy="104" r="2"/></g>
+  <path d="M88 108 Q100 118 112 108" fill="none" stroke-width="4"/>
+ </g>
+</symbol>
+<!-- PLOY: river -->
+<symbol id="char-ploy" viewBox="0 0 200 290">
+ <g stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M132 60 Q166 80 156 136 Q150 150 142 140 Q150 100 126 76 Z" fill="#1A1A1A"/>
+  <path d="M86 214 L86 260" stroke="#000" stroke-width="22" fill="none"/><path d="M86 214 L86 260" stroke="#16A34A" stroke-width="13" fill="none"/>
+  <path d="M114 214 L114 260" stroke="#000" stroke-width="22" fill="none"/><path d="M114 214 L114 260" stroke="#16A34A" stroke-width="13" fill="none"/>
+  <path d="M68 264 h28 v6 q0 4 -4 4 h-24 q-6 0 -6 -4 Z" fill="#D9A06B"/><path d="M104 264 h28 q6 0 6 6 q0 4 -6 4 h-24 q-4 0 -4 -4 Z" fill="#D9A06B"/>
+  <path d="M72 132 Q100 124 128 132 L134 216 L66 216 Z" fill="#A64DFF"/>
+  <circle cx="100" cy="150" r="5" fill="#FFE53B" stroke-width="3"/>
+  <path d="M74 140 L58 196" stroke="#000" stroke-width="20" fill="none"/><path d="M74 140 L58 196" stroke="#D9A06B" stroke-width="11" fill="none"/>
+  <path d="M126 140 L142 196" stroke="#000" stroke-width="20" fill="none"/><path d="M126 140 L142 196" stroke="#D9A06B" stroke-width="11" fill="none"/>
+  <path d="M56 196 Q100 226 144 196 L136 232 Q100 248 64 232 Z" fill="#B9733A"/>
+  <path d="M64 210 Q100 230 136 210 M68 222 Q100 238 132 222" fill="none" stroke-width="3"/>
+  <circle cx="80" cy="196" r="10" fill="#FF7A1A"/><circle cx="100" cy="192" r="10" fill="#FFE53B"/><circle cx="120" cy="196" r="10" fill="#E63946"/>
+  <circle cx="100" cy="86" r="44" fill="#D9A06B"/>
+  <path d="M58 80 Q60 44 100 44 Q140 44 142 80 Q124 66 100 68 Q76 66 58 80 Z" fill="#1A1A1A"/>
+  <path d="M30 62 L100 8 L170 62 Q100 76 30 62 Z" fill="#F2D16B"/>
+  <path d="M60 54 L100 22 L140 54 M80 60 L100 16 L120 60" fill="none" stroke="#C9A33A" stroke-width="3"/>
+  <ellipse cx="84" cy="92" rx="10" ry="12" fill="#FFFFFF" stroke-width="4"/><ellipse cx="116" cy="92" rx="10" ry="12" fill="#FFFFFF" stroke-width="4"/>
+  <circle cx="85" cy="95" r="6" fill="#000" stroke="none"/><circle cx="117" cy="95" r="6" fill="#000" stroke="none"/>
+  <circle cx="87" cy="92" r="2.2" fill="#FFFFFF" stroke="none"/><circle cx="119" cy="92" r="2.2" fill="#FFFFFF" stroke="none"/>
+  <ellipse cx="70" cy="110" rx="7" ry="4" fill="#E36B8F" stroke="none"/><ellipse cx="130" cy="110" rx="7" ry="4" fill="#E36B8F" stroke="none"/>
+  <path d="M90 110 Q100 120 110 110" fill="none" stroke-width="4"/>
+ </g>
+</symbol>
+
+
+</defs>
+</svg>
+
+<header class="top">
+  <h1 class="hand outline-text title">Where are the Travelers?</h1>
+  <nav class="menu" aria-label="Game menu">
+    <span class="seg" role="group" aria-label="Mode">
+      <button type="button" id="modePlay" aria-pressed="true">Play game</button>
+      <button type="button" id="modeMap" aria-pressed="false">Explore map</button>
+    </span>
+    <span class="map-pick"><label for="classSel">Class</label><select id="classSel"></select></span>
+    <button type="button" class="btn small" id="teacherBtn">Teacher tools</button>
+  </nav>
+</header>
+<main class="layout">
+  <div class="board-wrap" id="boardWrap">
+    <svg id="board" viewBox="0 0 1000 690" role="img" aria-label="Board game map: an airport in the middle, with paths to a lake, a river, a forest and a desert">
+      <defs>
+        <linearGradient id="oceanGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--ocean-a)"/><stop offset="1" stop-color="var(--ocean-b)"/></linearGradient>
+        <filter id="wob" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+      </defs>
+      <rect width="1000" height="690" fill="url(#oceanGrad)"/>
+      <g filter="url(#wob)">
+        <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".75">
+          <path d="M30 60 q18 -14 36 0 t36 0 t36 0"/><path d="M860 36 q18 -14 36 0 t36 0 t36 0"/><path d="M24 650 q18 -14 36 0 t36 0"/>
+          <path d="M880 664 q18 -14 36 0 t36 0"/><path d="M952 320 q14 -10 28 0"/><path d="M10 330 q14 -10 28 0"/>
+        </g>
+        <path transform="translate(10 13)" fill="#000" d="M120 120 C220 40 420 70 520 60 C650 45 820 60 900 140 C965 210 950 330 935 420 C920 520 880 600 760 625 C620 650 480 615 360 632 C230 650 110 615 75 525 C40 430 60 330 65 250 C70 180 80 150 120 120 Z"/>
+        <path fill="var(--land)" stroke="#000" stroke-width="7" d="M120 120 C220 40 420 70 520 60 C650 45 820 60 900 140 C965 210 950 330 935 420 C920 520 880 600 760 625 C620 650 480 615 360 632 C230 650 110 615 75 525 C40 430 60 330 65 250 C70 180 80 150 120 120 Z"/>
+        <g stroke="#000" stroke-width="3" fill="#FF5BD8"><circle cx="470" cy="150" r="6"/><circle cx="530" cy="560" r="6"/><circle cx="182" cy="362" r="5" fill="var(--yellow)"/><circle cx="858" cy="360" r="5" fill="var(--yellow)"/><circle cx="420" cy="520" r="5"/><circle cx="592" cy="190" r="5" fill="var(--yellow)"/></g>
+        <!-- forest -->
+        <path fill="var(--forest-ground)" stroke="#000" stroke-width="5" d="M110 250 C110 160 190 140 260 145 C340 150 400 185 395 255 C390 320 330 345 250 345 C170 345 110 320 110 250 Z"/>
+        <g stroke="#000" stroke-width="4" stroke-linejoin="round">
+          <g transform="translate(150 215)"><rect x="-5" y="10" width="10" height="20" fill="#A0522D"/><polygon points="0,-38 -24,12 24,12" fill="var(--forest)"/></g>
+          <g transform="translate(205 178)"><rect x="-5" y="12" width="10" height="20" fill="#A0522D"/><circle r="24" cy="-4" fill="#2BD15A"/></g>
+          <g transform="translate(272 170)"><rect x="-5" y="10" width="10" height="20" fill="#A0522D"/><polygon points="0,-40 -26,12 26,12" fill="var(--forest)"/></g>
+          <g transform="translate(337 195)"><rect x="-5" y="12" width="10" height="20" fill="#A0522D"/><circle r="24" cy="-4" fill="#FF5BD8"/></g>
+          <g transform="translate(372 258)"><rect x="-5" y="10" width="10" height="20" fill="#A0522D"/><polygon points="0,-34 -22,12 22,12" fill="var(--forest)"/></g>
+          <g transform="translate(140 292)"><rect x="-5" y="12" width="10" height="18" fill="#A0522D"/><circle r="22" cy="-2" fill="#2BD15A"/></g>
+          <g transform="translate(330 310)"><rect x="-5" y="10" width="10" height="18" fill="#A0522D"/><polygon points="0,-32 -22,12 22,12" fill="var(--forest)"/></g>
+        </g>
+        <!-- lake -->
+        <g stroke="#000" stroke-width="5" stroke-linejoin="round">
+          <polygon points="606,228 680,128 754,228" fill="#A47BFF"/><polygon points="680,128 662,152 673,148 684,158 696,150" fill="#FFFFFF" stroke-width="3"/>
+          <polygon points="696,228 786,104 876,228" fill="#7E5BFF"/><polygon points="786,104 764,132 777,127 790,137 803,130" fill="#FFFFFF" stroke-width="3"/>
+          <ellipse cx="742" cy="270" rx="150" ry="76" fill="var(--lake)" stroke-width="6"/>
+          <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"><path d="M656 258 q10 -8 20 0 t20 0"/><path d="M770 292 q10 -8 20 0 t20 0 t20 0"/><path d="M712 308 q8 -6 16 0"/></g>
+          <g transform="translate(874 302)"><rect x="-5" y="10" width="10" height="18" fill="#A0522D" stroke-width="4"/><polygon points="0,-30 -20,12 20,12" fill="var(--forest)" stroke-width="4"/></g>
+        </g>
+        <!-- river -->
+        <path d="M262 378 C330 400 360 430 320 468 C285 500 215 470 190 515 C168 555 140 585 82 612" fill="none" stroke="#000" stroke-width="54" stroke-linecap="round"/>
+        <path d="M262 378 C330 400 360 430 320 468 C285 500 215 470 190 515 C168 555 140 585 82 612" fill="none" stroke="var(--river)" stroke-width="42" stroke-linecap="round"/>
+        <path d="M268 384 C330 404 352 432 318 462 C284 494 214 466 186 512 C166 548 140 578 96 600" fill="none" stroke="#9FE6FF" stroke-width="5" stroke-dasharray="16 18" stroke-linecap="round"/>
+        <g transform="translate(232 486) rotate(-18)" stroke="#000" stroke-width="4" stroke-linejoin="round"><path d="M-28 0 Q0 18 28 0 Z" fill="#FF7A1A"/><line x1="0" y1="2" x2="0" y2="-26"/><polygon points="2,-26 2,-4 20,-6" fill="#FFFFFF"/></g>
+        <!-- desert -->
+        <g stroke="#000" stroke-width="5" stroke-linejoin="round">
+          <path fill="var(--desert)" d="M598 470 C600 400 680 382 750 385 C840 388 905 420 900 485 C895 548 830 575 748 575 C660 575 596 540 598 470 Z"/>
+          <g fill="none" stroke="var(--dune)" stroke-width="6" stroke-linecap="round"><path d="M640 522 q40 -30 80 0"/><path d="M770 542 q45 -32 90 0"/><path d="M790 432 q35 -24 70 0"/></g>
+          <g transform="translate(640 447)" fill="#3FD14A" stroke-width="4"><rect x="-10" y="-38" width="20" height="54" rx="10"/><rect x="-30" y="-22" width="13" height="28" rx="6.5"/><rect x="17" y="-30" width="13" height="26" rx="6.5"/></g>
+          <g transform="translate(866 502)" fill="#3FD14A" stroke-width="4"><rect x="-9" y="-32" width="18" height="46" rx="9"/><rect x="-26" y="-18" width="12" height="22" rx="6"/></g>
+          <circle cx="880" cy="406" r="20" fill="var(--yellow)" stroke-width="4"/>
+        </g>
+        <!-- airport -->
+        <g transform="translate(500 360) rotate(-8)" stroke="#000" stroke-width="5" stroke-linejoin="round">
+          <rect x="-106" y="-29" width="212" height="58" rx="12" fill="#DCD6EE"/>
+          <path d="M-84 0 H84" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="18 14" fill="none"/>
+          <rect x="-44" y="35" width="88" height="34" rx="6" fill="#FF8BE6" stroke-width="4"/>
+          <rect x="52" y="22" width="16" height="46" rx="3" fill="#FFFFFF" stroke-width="4"/><rect x="45" y="11" width="30" height="15" rx="4" fill="var(--lake)" stroke-width="4"/>
+        </g>
+      </g>
+      <g id="paths"></g>
+      <g id="signs"></g>
+      <g id="hits"></g>
+      <g id="sel"></g>
+      <g id="tokens"></g>
+    </svg>
+    <div class="scene-scroll" id="sceneScroll" hidden>
+      <svg id="scene" role="group" aria-label="Place scene"></svg>
+    </div>
+    <div class="scene-ui" id="sceneUi" hidden>
+      <button type="button" class="btn small yellow scene-back" id="sceneBack">◀ Map</button>
+      <h2 class="scene-title hand outline-text" id="sceneTitle"></h2>
+      <button type="button" class="btn scroll-btn left" id="scrollLeft" aria-label="Scroll left">◀</button>
+      <button type="button" class="btn scroll-btn right" id="scrollRight" aria-label="Scroll right">▶</button>
+    </div>
+  </div>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<dialog id="teacherDlg" class="narrow" aria-labelledby="teacherTitle" style="width:min(620px, calc(100vw - 24px))">
+  <div class="dlg-head"><h2 id="teacherTitle" class="hand">Teacher tools</h2><button type="button" class="btn small" data-close>Close</button></div>
+  <div class="dlg-body">
+    <h3 class="pix">Classes</h3>
+    <p class="note">Rename a class (for example, M2/11) or add a new one. Every class starts with the same 4 travelers at the airport.</p>
+    <div id="classList"></div>
+    <div class="class-row"><input type="text" id="newClassName" maxlength="40" placeholder="New class, e.g. M2/12" aria-label="New class name"><button type="button" class="btn small yellow" id="addClass">+ Add class</button></div>
+    <h3 class="pix">Game</h3>
+    <p class="note">Send all 4 travelers back to the airport so this class can play again.</p>
+    <p><button type="button" class="btn small" id="resetGame">Reset this class’s game</button></p>
+    <p class="note">Names and game progress are saved in this browser. Student travelers are added to the code from your scans.</p>
+    <p class="note" id="toolsNote" role="status"></p>
+  </div>
+</dialog>
+
+<dialog id="photoDlg" class="lightbox" aria-labelledby="photoTitle">
+  <div class="dlg-head"><h2 id="photoTitle" class="hand">Traveler card</h2><button type="button" class="btn small" data-close>Close</button></div>
+  <div class="dlg-body"><img id="photoImg" alt="Scan of the student’s traveler card"></div>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+// =====================================================================
+//  CLASSES — edit here. Each class starts with the 4 example travelers
+//  waiting at the airport. Student travelers from the scanned cards are
+//  added to "students". Pictures live in the "travelers/" folder next to
+//  this file (on GitHub), e.g. travelers/m2-11/anna.png
+// =====================================================================
+const CLASSES = [
+  { id: 'my-class', name: 'My class', students: [
+    // { name: 'Anna', dest: 'forest', image: 'travelers/my-class/anna.png', scan: 'scans/my-class/anna.jpg',
+    //   blanks: { age: '13', from: 'Thailand', love1: 'trees', love2: 'birds', dislike: 'hot weather',
+    //             activity: 'hiking', bag1: 'a camera', bag2: 'a hat', because: 'I love nature',
+    //             extra: 'My traveler has a pet monkey.' } },
+  ] },
+];
+
+// ================= data =================
+const PLACES = {
+  lake:   { name: 'Lake',   color: 'var(--lake)',   def: 'A big area of water with land all around it. The water doesn’t move.', c: [742, 268], sign: [742, 102], entry: [640, 300], start: [575, 330], ctrl: [610, 300], slot: [742, 268] },
+  forest: { name: 'Forest', color: 'var(--forest)', def: 'A big place with a lot of trees.', c: [252, 248], sign: [252, 102], entry: [372, 300], start: [425, 330], ctrl: [400, 300], slot: [252, 245] },
+  river:  { name: 'River',  color: 'var(--river)',  def: 'A long line of water. It moves to the sea.', c: [255, 478], sign: [252, 610], entry: [355, 430], start: [425, 400], ctrl: [395, 430], slot: [255, 470] },
+  desert: { name: 'Desert', color: 'var(--desert)', def: 'A hot, dry place with a lot of sand.', c: [748, 480], sign: [748, 610], entry: [628, 430], start: [575, 400], ctrl: [600, 430], slot: [752, 478] },
+};
+const ORDER = ['lake', 'river', 'forest', 'desert'];
+const AIRPORT = [500, 352];
+const AIRPORT_SLOTS = [[412, 300], [470, 292], [530, 292], [588, 300], [424, 372], [480, 364], [538, 356], [594, 348], [440, 244], [500, 238], [560, 244], [500, 186]];
+const SAMPLES = [
+  { id: 'lily', name: 'Lily', dest: 'lake', blanks: { age: '12', from: 'Canada', love1: 'swimming', love2: 'quiet water', dislike: 'fast, moving water', activity: 'taking photos of mountains', bag1: 'a swimsuit', bag2: 'a camera', because: 'the water is quiet and doesn’t move', extra: 'I want to swim near the mountains.' } },
+  { id: 'leo', name: 'Leo', dest: 'forest', blanks: { age: '12', from: 'Germany', love1: 'camping', love2: 'birds', dislike: 'boats', activity: 'climbing trees', bag1: 'a tent', bag2: 'a flashlight', because: 'I want to sleep under the tall trees', extra: 'I want to find a big mushroom.' } },
+  { id: 'ploy', name: 'Ploy', dest: 'river', blanks: { age: '13', from: 'Thailand', love1: 'boats', love2: 'fresh fruit', dislike: 'sand', activity: 'fishing', bag1: 'a hat', bag2: 'some snacks', because: 'the water moves and there are boats', extra: 'I want to visit a floating market.' } },
+  { id: 'jack', name: 'Jack', dest: 'desert', blanks: { age: '13', from: 'Australia', love1: 'hot weather', love2: 'camels', dislike: 'rain', activity: 'sand boarding', bag1: 'sunglasses', bag2: 'water', because: 'it is hot and dry', extra: 'I want to ride a camel.' } },
+];
+const WORD_BANK = ['lake', 'river', 'forest', 'desert', 'cycling', 'sightseeing', 'traveling', 'swimming', 'fishing', 'hiking', 'trees', 'animals', 'birds', 'water', 'boats', 'sand', 'camels', 'hot weather'];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ================= helpers =================
+const $ = (id) => document.getElementById(id);
+const svgNS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids) if (c != null) n.append(c);
+  return n;
+};
+const sv = (tag, attrs = {}) => { const n = document.createElementNS(svgNS, tag); for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v); return n; };
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable: keep going for this visit */ } },
+};
+const SAFE_SRC = /^(data:image\/(png|jpe?g|webp|gif);|https:\/\/|(\.\/)?[A-Za-z0-9_\-][A-Za-z0-9_\-./]*\.(png|jpe?g|webp|gif)$)/i;
+const imgSrc = (t) => (t && typeof t.image === 'string' && SAFE_SRC.test(t.image)) ? t.image : null;
+const scanSrc = (t) => (t && typeof t.scan === 'string' && SAFE_SRC.test(t.scan)) ? t.scan : null;
+
+// ================= state =================
+const S = { classId: null, mode: 'play', view: { type: 'home' }, sel: null, result: null, timer: null, busyAnim: false, hint: false };
+const memory = {}; // fallback when the browser can't save
+
+// ================= classes =================
+function classList() {
+  const names = store.get('tga-names', {});
+  const local = store.get('tga-local-classes', []);
+  return CLASSES.map(c => ({ id: c.id, name: names[c.id] || c.name, students: c.students || [], local: false }))
+    .concat(local.filter(c => c && typeof c.id === 'string').map(c => ({ id: c.id, name: names[c.id] || String(c.name || 'Class').slice(0, 40), students: [], local: true })));
+}
+function currentClass() { const list = classList(); return list.find(c => c.id === S.classId) || list[0]; }
+function progress() { return store.get('tga-progress:' + S.classId, memory[S.classId] || { placed: {} }); }
+function placed() { return progress().placed || {}; }
+function savePlaced(p) { const v = { placed: p }; memory[S.classId] = v; store.set('tga-progress:' + S.classId, v); }
+function students() {
+  return (currentClass().students || []).map((s, i) => ({ ...s, id: 's' + i, name: String(s.name || 'Traveler').slice(0, 40), dest: PLACES[s.dest] ? s.dest : 'forest', blanks: s.blanks || {}, waiting: !!s.waiting, sample: false }));
+}
+const sampleT = (s) => ({ ...s, sample: true, waiting: false });
+function placedSamples() { const p = placed(); return SAMPLES.filter(s => p[s.id]).map(sampleT); }
+function waitingSamples() { const p = placed(); return SAMPLES.filter(s => !p[s.id]).map(s => ({ ...sampleT(s), waiting: true })); }
+function travelersIn(key) { return placedSamples().concat(students().filter(t => !t.waiting)).filter(t => t.dest === key); }
+function atAirport() { return waitingSamples().concat(students().filter(t => t.waiting)); }
+const gameDone = () => waitingSamples().length === 0;
+const waitingTravelers = () => atAirport();
+
+// ================= card lines =================
+// ================= card-style sentences =================
+const clean = (v) => String(v == null ? '' : v).trim().replace(/[.!?,]+$/, '').slice(0, 80);
+const B = (v) => ({ b: clean(v) });
+// Each line is a list of parts: plain strings, or {b: value} for a filled-in blank (shown bold).
+function cardLines(t, opts = {}) {
+  const b = t.blanks || {};
+  const hasBlanks = Object.keys(b).some(k => clean(b[k]));
+  if (!t.sample && !hasBlanks && t.sentences) return { legacy: String(t.sentences).split(/\n+/).map(x => x.trim()).filter(Boolean) };
+  const rows = [
+    { n: 1, parts: ['Hello! My name is ', { b: t.name || '' }, '.'] },
+    { n: 2, parts: ['I am ', B(b.age), ' years old. I am from ', B(b.from), '.'] },
+    { n: 3, parts: ['I love ', B(b.love1), ' and ', B(b.love2), '.'] },
+    { n: 4, parts: ['I don’t like ', B(b.dislike), '.'] },
+    { n: 5, parts: ['My favorite activity is ', B(b.activity), '.'] },
+    { n: 6, parts: ['In my bag, I have ', B(b.bag1), ' and ', B(b.bag2), '.'] },
+  ];
+  if (!opts.hide7) rows.push({ n: 7, parts: ['I want to go to the ', { b: PLACES[t.dest] ? t.dest : '' }, ' because ', B(b.because), '.'] });
+  const ex = String(b.extra || '').trim().slice(0, 160);
+  return { rows, challenge: ex ? (/[.!?]$/.test(ex) ? ex : ex + '.') : '' };
+}
+function partsNodes(parts) {
+  return parts.map(p => typeof p === 'string' ? document.createTextNode(p) : (p.b ? el('strong', { text: p.b }) : el('span', { class: 'gap', text: '______' })));
+}
+function cardText(t, opts) {
+  const c = cardLines(t, opts);
+  if (c.legacy) return c.legacy;
+  const out = c.rows.map(r => r.parts.map(p => typeof p === 'string' ? p : (p.b || 'blank')).join(''));
+  if (c.challenge) out.push(c.challenge);
+  return out;
+}
+function renderCardLines(t, opts = {}) {
+  const c = cardLines(t, opts);
+  if (c.legacy) return el('div', { class: 'card-lines' }, ...c.legacy.map(l => el('p', { text: l })));
+  const box = el('div', { class: 'card-lines' });
+  for (const r of c.rows) box.append(el('p', {}, el('span', { class: 'n', text: r.n + '.' }), ...partsNodes(r.parts)));
+  if (opts.ticks && !opts.hide7) box.append(el('p', { class: 'ticks' }, ...ORDER.map(k => el('span', { class: 'tick' + (k === t.dest ? ' on' : ''), text: (k === t.dest ? '☑ ' : '☐ ') + k }))));
+  if (opts.challengeInline && c.challenge) box.append(el('p', { class: 'chal' }, el('span', { class: 'n', text: '★' }), el('strong', { text: c.challenge })));
+  return box;
+}
+function challengeNode(t) {
+  const c = cardLines(t); if (c.legacy || !c.challenge) return null;
+  return el('p', { class: 'chal' }, el('span', { class: 'n', text: '★' }), 'Challenge: ', el('strong', { text: c.challenge }));
+}
+
+
+// ================= board =================
+// ================= board (map) =================
+const pathPts = {};
+const quad = (a, c, b, t) => { const u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; };
+function buildBoard() {
+  const gp = $('paths'), gh = $('hits');
+  for (const key of ORDER) {
+    const P = PLACES[key], pts = [];
+    for (let i = 0; i < 5; i++) pts.push(quad(P.start, P.ctrl, P.entry, i / 4));
+    pathPts[key] = pts;
+    pts.forEach((p, i) => {
+      gp.append(sv('circle', { cx: p[0] + 3, cy: p[1] + 4, r: 15, fill: '#000' }));
+      gp.append(sv('circle', { cx: p[0], cy: p[1], r: 15, fill: i % 2 ? 'var(--yellow)' : '#FF5BD8', stroke: '#000', 'stroke-width': 4 }));
+    });
+    const hit = sv('ellipse', { class: 'zone-hit', cx: P.c[0], cy: P.c[1], rx: 175, ry: 118, tabindex: 0, role: 'button', 'aria-label': `${P.name}: visit this place`, 'data-zone': key });
+    hit.addEventListener('click', () => zoneClick(key));
+    hit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoneClick(key); } });
+    gh.append(hit);
+  }
+  const ah = sv('ellipse', { class: 'zone-hit', cx: AIRPORT[0], cy: AIRPORT[1] + 10, rx: 120, ry: 62, tabindex: 0, role: 'button', 'aria-label': 'Airport: see who is waiting' });
+  ah.addEventListener('click', openAirport);
+  ah.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAirport(); } });
+  gh.append(ah);
+}
+function sign(g, x, y, label, count, color, onClick) {
+  const w = label.length * 19 + 50;
+  const grp = sv('g', { transform: `translate(${x} ${y}) rotate(${(label.length % 3) - 1.5})` });
+  if (onClick) { grp.style.cursor = 'pointer'; grp.addEventListener('click', onClick); }
+  grp.append(sv('rect', { x: -w / 2 + 4, y: -22 + 5, width: w, height: 46, rx: 10, fill: '#000' }));
+  grp.append(sv('rect', { x: -w / 2, y: -22, width: w, height: 46, rx: 10, fill: '#FFFFFF', stroke: '#000', 'stroke-width': 4 }));
+  const t = sv('text', { x: 0, y: 3, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-family': 'Chewy, "Comic Sans MS", cursive', 'font-size': 26, fill: '#000' });
+  t.textContent = label; grp.append(t);
+  if (count != null) {
+    grp.append(sv('circle', { cx: w / 2 + 6, cy: -20, r: 19, fill: color, stroke: '#000', 'stroke-width': 4 }));
+    const c = sv('text', { x: w / 2 + 6, y: -19, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-family': 'Fredoka, "Arial Rounded MT Bold", sans-serif', 'font-size': 17, fill: '#000' });
+    c.textContent = String(count); grp.append(c);
+  }
+  g.append(grp);
+}
+function renderSigns() {
+  const gs = $('signs'); gs.replaceChildren();
+  for (const key of ORDER) { const P = PLACES[key]; sign(gs, P.sign[0], P.sign[1], P.name, travelersIn(key).length, P.color, () => zoneClick(key)); }
+  sign(gs, AIRPORT[0], AIRPORT[1] + 112, 'Airport', waitingTravelers().length || null, 'var(--yellow)', openAirport);
+}
+function slotPos(key, i) { const [cx, cy] = PLACES[key].slot; const r = Math.floor(i / 4), c = i % 4; return [cx + (c - 1.5) * 54, cy + (r - 1) * 54]; }
+function waitPos(i) { const r = Math.floor(i / 6), c = i % 6; return [AIRPORT[0] - 125 + c * 50, AIRPORT[1] - 74 - r * 46]; }
+function tokenFace(g, t, r) {
+  if (t.sample) { const cg = sv('g', { 'clip-path': `url(#clip-${r})` }); cg.append(sv('use', { href: '#char-' + t.id, x: -r * 1.55, y: -r * 1.2, width: r * 3.1, height: r * 3.1 * 290 / 200 })); g.append(cg); return; }
+  const src = imgSrc(t);
+  const fallback = () => { const e = sv('text', { class: 'emoji', y: 2, 'font-size': Math.round(r * 1.2) }); e.textContent = '🧳'; g.append(e); };
+  if (!src) return fallback();
+  const img = sv('image', { href: src, x: -r + 4, y: -r + 4, width: (r - 4) * 2, height: (r - 4) * 2, preserveAspectRatio: 'xMidYMid meet' });
+  img.addEventListener('error', () => { img.remove(); fallback(); });
+  g.append(img);
+}
+function makeToken(t, x, y, r = 22, extra = '') {
+  const g = sv('g', { class: 'token ' + extra, transform: `translate(${x} ${y})`, tabindex: 0, role: 'button', 'aria-label': t.name || 'Traveler' });
+  g.append(sv('circle', { cx: 3, cy: 4, r, fill: '#000' }));
+  g.append(sv('circle', { class: 'ring', r }));
+  tokenFace(g, t, r);
+  return g;
+}
+
+function renderTokens() {
+  const layer = $('tokens'); layer.replaceChildren();
+  for (const key of ORDER) {
+    const list = travelersIn(key), shown = list.length > 12 ? list.slice(0, 11) : list;
+    shown.forEach((t, i) => { const [x, y] = slotPos(key, i); const g = makeToken(t, x, y, t.sample ? 24 : 22); g.addEventListener('click', (e) => { e.stopPropagation(); openTraveler(t); }); g.addEventListener('keydown', (e) => { if (e.key === 'Enter') openTraveler(t); }); layer.append(g); });
+    if (list.length > 12) {
+      const [x, y] = slotPos(key, 11);
+      const g = sv('g', { class: 'token', transform: `translate(${x} ${y})`, tabindex: 0, role: 'button', 'aria-label': `${list.length - 11} more travelers at the ${key}` });
+      g.append(sv('circle', { class: 'ring', r: 22 })); const m = sv('text', { class: 'more' }); m.textContent = '+' + (list.length - 11); g.append(m);
+      g.addEventListener('click', () => openPlace(key)); layer.append(g);
+    }
+  }
+  const wait = atAirport().slice(0, AIRPORT_SLOTS.length);
+  wait.forEach((t, i) => {
+    if (S.busyAnim && S.sel === t.id) return;
+    const [x, y] = AIRPORT_SLOTS[i];
+    const isSel = S.mode === 'play' && t.sample && S.sel === t.id && !(S.result && S.result.ok);
+    const g = makeToken(t, x, y, isSel ? 30 : 26, isSel ? 'current' : '');
+    g.dataset.home = `${x} ${y}`;
+    if (isSel) g.insertBefore(sv('circle', { class: 'pulse', r: 30 }), g.firstChild);
+    if (S.mode === 'play' && t.sample && !(S.result && S.result.ok)) {
+      g.setAttribute('aria-label', `${t.name}. Click to meet ${t.name}, or drag ${t.name} to a place.`);
+      enableDrag(g, t);
+    } else {
+      g.addEventListener('click', (e) => { e.stopPropagation(); openTraveler(t); });
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter') openTraveler(t); });
+    }
+    layer.append(g);
+  });
+  const sel = $('sel'); sel.replaceChildren();
+  if (S.mode === 'map' && S.view.type === 'airport') sel.append(sv('ellipse', { class: 'zone-sel', cx: AIRPORT[0], cy: AIRPORT[1] - 30, rx: 170, ry: 120 }));
+}
+
+// ================= drag + animation =================
+function svgPoint(evt) { const svg = $('board'); const pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+function nearestPlace(x, y) { let best = null, bd = Infinity; for (const k of ORDER) { const [cx, cy] = PLACES[k].c; const d = Math.hypot((x - cx) / 1.4, y - cy); if (d < bd) { bd = d; best = k; } } return bd < 130 ? best : null; }
+function selectSample(t) { S.sel = t.id; S.result = null; S.hint = false; stopTimer(); renderPanel(); }
+function enableDrag(g, t) {
+  let dragging = false, moved = false, start = null;
+  const home = () => g.setAttribute('transform', `translate(${g.dataset.home})`);
+  g.addEventListener('pointerdown', (e) => { if (S.busyAnim) return; dragging = true; moved = false; start = svgPoint(e); g.setPointerCapture(e.pointerId); g.classList.add('dragging'); $('tokens').append(g); if (S.sel !== t.id) selectSample(t); });
+  g.addEventListener('pointermove', (e) => { if (!dragging) return; const p = svgPoint(e); if (Math.hypot(p.x - start.x, p.y - start.y) > 6) moved = true; if (moved) g.setAttribute('transform', `translate(${p.x} ${p.y})`); });
+  g.addEventListener('pointerup', (e) => {
+    if (!dragging) return; dragging = false; g.classList.remove('dragging');
+    if (!moved) { renderTokens(); return; }
+    const p = svgPoint(e), key = nearestPlace(p.x, p.y);
+    if (!key) { home(); renderTokens(); return; }
+    if (key === t.dest) arrive(t, [p.x, p.y], true);
+    else { S.result = { ok: false, key }; const [hx, hy] = g.dataset.home.split(' ').map(Number); hop(g, [[hx, hy]], 380, renderTokens); renderPanel(); }
+  });
+  g.addEventListener('pointercancel', () => { dragging = false; g.classList.remove('dragging'); home(); });
+  g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectSample(t); renderTokens(); } });
+}
+function hop(g, pts, stepMs, done) {
+  if (reduceMotion || !pts.length) { const p = pts[pts.length - 1]; if (p) g.setAttribute('transform', `translate(${p[0]} ${p[1]})`); if (done) done(); return; }
+  const m = /translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(g.getAttribute('transform') || '');
+  let from = m ? [parseFloat(m[1]), parseFloat(m[2])] : pts[0], i = 0;
+  const step = () => {
+    if (i >= pts.length) { if (done) done(); return; }
+    const to = pts[i], t0 = performance.now();
+    const frame = (now) => {
+      const k = Math.min(1, (now - t0) / stepMs);
+      g.setAttribute('transform', `translate(${from[0] + (to[0] - from[0]) * k} ${from[1] + (to[1] - from[1]) * k - Math.sin(Math.PI * k) * 28})`);
+      if (k < 1) requestAnimationFrame(frame); else { from = to; i++; step(); }
+    };
+    requestAnimationFrame(frame);
+  };
+  step();
+}
+const travelPoints = (key, slot) => [...pathPts[key], slotPos(key, slot)];
+async function arrive(t, fromPt, byDrag) {
+  if (S.busyAnim) return;
+  S.busyAnim = true; S.sel = t.id;
+  const slot = Math.min(travelersIn(t.dest).length, 11);
+  renderTokens();
+  const g = makeToken(sampleT(t), fromPt[0], fromPt[1], 30, 'current');
+  $('tokens').append(g);
+  await new Promise((r) => hop(g, byDrag ? [slotPos(t.dest, slot)] : [[AIRPORT[0], AIRPORT[1]], ...travelPoints(t.dest, slot)], byDrag ? 300 : 230, r));
+  S.busyAnim = false;
+  savePlaced({ ...placed(), [t.id]: true });
+  S.result = { ok: true }; stopTimer();
+  renderAll();
+}
+function currentSample() { return SAMPLES.find(s => s.id === S.sel) || null; }
+function showAnswer() {
+  const t = currentSample(); if (!t || S.busyAnim || placed()[t.id]) return;
+  const i = waitingSamples().findIndex(x => x.id === t.id), from = AIRPORT_SLOTS[Math.max(0, i)];
+  S.result = null; arrive(t, from, false);
+}
+function zoneClick(key) {
+  if (S.busyAnim) return;
+  if (S.mode === 'play' && !gameDone()) {
+    if (S.result && S.result.ok) return;
+    const t = currentSample();
+    if (!t) { S.hint = true; renderPanel(); return; }
+    if (key === t.dest) showAnswer();
+    else { S.result = { ok: false, key }; renderPanel(); const cur = document.querySelector('#tokens .token.current'); if (cur) { cur.classList.remove('shake'); void cur.getBoundingClientRect(); cur.classList.add('shake'); } }
+    return;
+  }
+  openPlace(key);
+}
+
+// ================= scenes =================
+// ================= scenes =================
+const SCENE_H = 690, GROUND = 505, FEET = 612, GAP = 230, FIRST_X = 200;
+const SKIES = { lake: ['#FF5BD8', '#45E3FF'], river: ['#B45CFF', '#45E3FF'], forest: ['#FF3FCF', '#C8FF5B'], desert: ['#FF8A1F', '#FF3FCF'] };
+function sceneWidth(n) { return Math.max(1500, FIRST_X + Math.max(0, n - 1) * GAP + FIRST_X); }
+function wave(x0, x1, y, amp, len, r) { let d = `M${x0} ${y}`; for (let x = x0; x < x1; x += len) d += ` q${len / 2} ${-(amp * (0.6 + r() * 0.8))} ${len} 0`; return d; }
+function sceneArt(key, W) {
+  const r = rng(ORDER.indexOf(key) * 97 + 11);
+  const [s1, s2] = SKIES[key];
+  let s = `<defs><linearGradient id="sky-${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient>
+  <filter id="swob" x="-2%" y="-3%" width="104%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="sticker" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="w"/><feMorphology in="SourceAlpha" operator="dilate" radius="9" result="b"/><feFlood flood-color="#000"/><feComposite in2="b" operator="in" result="bk"/><feFlood flood-color="#FFFFFF"/><feComposite in2="w" operator="in" result="wh"/><feMerge><feMergeNode in="bk"/><feMergeNode in="wh"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  const wob = W <= 5200 ? ' filter="url(#swob)"' : '';
+  s += `<rect width="${W}" height="${SCENE_H}" fill="url(#sky-${key})"/><g${wob}>`;
+  // rainbow ribbons
+  s += `<path d="${wave(-40, W + 40, 150, 50, 300, r)}" fill="none" stroke="#FFE53B" stroke-width="34" opacity=".55"/>`;
+  s += `<path d="${wave(-40, W + 40, 190, 50, 300, r)}" fill="none" stroke="#8CFF3F" stroke-width="26" opacity=".45"/>`;
+  // sun + clouds
+  const sunX = W - 200;
+  s += `<g stroke="#000" stroke-width="5" stroke-linecap="round">${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5; return `<line x1="${sunX + Math.cos(a) * 70}" y1="${110 + Math.sin(a) * 70}" x2="${sunX + Math.cos(a) * 92}" y2="${110 + Math.sin(a) * 92}"/>`; }).join('')}<circle cx="${sunX}" cy="110" r="56" fill="#FFE53B"/></g>`;
+  for (let x = 160; x < W - 300; x += 420 + r() * 260) { const y = 70 + r() * 90; s += `<path d="M${x} ${y} q-30 0 -30 -24 q0 -26 30 -22 q10 -26 40 -18 q30 -18 46 14 q30 0 26 26 q-4 24 -30 24 Z" fill="#FFFFFF" stroke="#000" stroke-width="5"/>`; }
+  if (key === 'lake') {
+    let d = `M-60 ${GROUND - 120}`; let x = -60;
+    const peaks = [];
+    while (x < W + 60) { const px = x + 70 + r() * 60, py = 200 + r() * 90; peaks.push([px, py]); d += ` L${px} ${py} L${px + 80 + r() * 40} ${330 + r() * 30}`; x = px + 120; }
+    d += ` L${W + 60} ${GROUND - 120} Z`;
+    s += `<path d="${d}" fill="#A47BFF" stroke="#000" stroke-width="6" stroke-linejoin="round"/>`;
+    for (const [px, py] of peaks) s += `<path d="M${px - 30} ${py + 40} L${px} ${py} L${px + 30} ${py + 40} L${px + 14} ${py + 32} L${px} ${py + 44} L${px - 14} ${py + 32} Z" fill="#FFFFFF" stroke="#000" stroke-width="4" stroke-linejoin="round"/>`;
+    s += `<path d="M-60 ${GROUND - 140} ${wave(-60, W + 60, GROUND - 140, 10, 160, r).slice(String(`M-60 ${GROUND - 140}`).length)} L${W + 60} ${GROUND + 20} L-60 ${GROUND + 20} Z" fill="#3FD3FF" stroke="#000" stroke-width="6"/>`;
+    for (let x = 60; x < W; x += 140 + r() * 120) { const y = GROUND - 110 + r() * 80; s += `<path d="M${x} ${y} q12 -10 24 0 t24 0" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>`; }
+    for (let x = 400; x < W; x += 900 + r() * 400) { const y = GROUND - 70; s += `<g transform="translate(${x} ${y})" stroke="#000" stroke-width="4" stroke-linejoin="round"><path d="M-34 0 Q0 22 34 0 Z" fill="#FF7A1A"/><line x1="0" y1="2" x2="0" y2="-34"/><polygon points="2,-34 2,-6 26,-8" fill="#FFFFFF"/></g>`; }
+  } else if (key === 'river') {
+    s += `<path d="${wave(-60, W + 60, 330, 60, 260, r)} L${W + 60} ${GROUND} L-60 ${GROUND} Z" fill="#5FD83F" stroke="#000" stroke-width="6"/>`;
+    for (let x = 80; x < W; x += 170 + r() * 160) { const y = 330 + r() * 20; s += `<g transform="translate(${x} ${y})" stroke="#000" stroke-width="4"><rect x="-5" y="0" width="10" height="26" fill="#A0522D"/><circle cy="-8" r="${18 + r() * 8}" fill="${r() > .8 ? '#FF5BD8' : '#16A34A'}"/></g>`; }
+    s += `<path d="M-60 ${GROUND - 95} ${wave(-60, W + 60, GROUND - 95, 8, 120, r).slice(String(`M-60 ${GROUND - 95}`).length)} L${W + 60} ${GROUND + 20} L-60 ${GROUND + 20} Z" fill="#2E6BFF" stroke="#000" stroke-width="6"/>`;
+    for (let x = 30; x < W; x += 110 + r() * 90) { const y = GROUND - 70 + r() * 60; s += `<path d="M${x} ${y} h${40 + r() * 50}" stroke="#9FE6FF" stroke-width="5" stroke-linecap="round"/><path d="M${x + 70} ${y - 10} l10 10 l-10 10" fill="none" stroke="#9FE6FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`; }
+    for (let x = 520; x < W; x += 820 + r() * 400) { s += `<g transform="translate(${x} ${GROUND - 48})" stroke="#000" stroke-width="4" stroke-linejoin="round"><path d="M-40 0 Q0 24 40 0 Z" fill="#FF7A1A"/><line x1="0" y1="2" x2="0" y2="-38"/><polygon points="2,-38 2,-6 30,-10" fill="#FFE53B"/></g>`; }
+  } else if (key === 'forest') {
+    const tree = (x, base, h, back) => {
+      const col = r() > .86 ? '#FF5BD8' : back ? '#0E7A35' : (r() > .5 ? '#16A34A' : '#2BD15A');
+      if (r() > .5) return `<g stroke="#000" stroke-width="5" stroke-linejoin="round"><rect x="${x - 9}" y="${base - 40}" width="18" height="44" fill="#A0522D"/><polygon points="${x},${base - h} ${x - 60},${base - h * .45} ${x + 60},${base - h * .45}" fill="${col}"/><polygon points="${x},${base - h * .8} ${x - 72},${base - 36} ${x + 72},${base - 36}" fill="${col}"/></g>`;
+      const rr = h * .32;
+      return `<g stroke="#000" stroke-width="5"><rect x="${x - 10}" y="${base - 60}" width="20" height="64" fill="#A0522D"/><circle cx="${x - rr * .55}" cy="${base - h * .55}" r="${rr * .8}" fill="${col}"/><circle cx="${x + rr * .55}" cy="${base - h * .55}" r="${rr * .8}" fill="${col}"/><circle cx="${x}" cy="${base - h * .75}" r="${rr}" fill="${col}"/></g>`;
+    };
+    for (let x = 20; x < W + 60; x += 80 + r() * 50) s += tree(x, GROUND - 20, 250 + r() * 80, true);
+    for (let x = 70; x < W + 60; x += 150 + r() * 110) s += tree(x, GROUND + 10, 200 + r() * 60, false);
+  } else {
+    s += `<path d="${wave(-60, W + 60, 360, 70, 340, r)} L${W + 60} ${GROUND} L-60 ${GROUND} Z" fill="#FFD15C" stroke="#000" stroke-width="6"/>`;
+    for (let x = 300; x < W; x += 700 + r() * 500) { const h = 110 + r() * 50; s += `<g stroke="#000" stroke-width="5" stroke-linejoin="round"><polygon points="${x},${400 - h} ${x - h * .9},${400 + 20} ${x + h * .9},${400 + 20}" fill="#FFB938"/><line x1="${x}" y1="${400 - h}" x2="${x + h * .2}" y2="${420}"/></g>`; }
+    s += `<path d="${wave(-60, W + 60, 430, 40, 260, r)} L${W + 60} ${GROUND + 10} L-60 ${GROUND + 10} Z" fill="#FFB938" stroke="#000" stroke-width="6"/>`;
+    for (let x = 120; x < W; x += 230 + r() * 260) { const y = 470 + r() * 20, k = .8 + r() * .5; s += `<g transform="translate(${x} ${y}) scale(${k})" fill="#3FD14A" stroke="#000" stroke-width="5"><rect x="-14" y="-90" width="28" height="104" rx="14"/><rect x="-44" y="-60" width="20" height="44" rx="10"/><rect x="24" y="-72" width="20" height="40" rx="10"/></g>`; }
+  }
+  // ground
+  const groundCol = { lake: '#7CE04A', river: '#7CE04A', forest: '#46C83A', desert: '#FFC94A' }[key];
+  s += `<path d="M-60 ${GROUND} ${wave(-60, W + 60, GROUND, 14, 200, r).slice(String(`M-60 ${GROUND}`).length)} L${W + 60} ${SCENE_H + 20} L-60 ${SCENE_H + 20} Z" fill="${groundCol}" stroke="#000" stroke-width="6"/>`;
+  for (let x = 30; x < W; x += 60 + r() * 90) {
+    const y = GROUND + 40 + r() * 130;
+    if (key === 'desert') s += `<ellipse cx="${x}" cy="${y}" rx="${6 + r() * 8}" ry="${4 + r() * 4}" fill="#D98A2B" stroke="#000" stroke-width="3"/>`;
+    else if (key === 'forest' && r() > .7) s += `<g stroke="#000" stroke-width="3"><rect x="${x - 4}" y="${y - 10}" width="8" height="14" fill="#FFFFFF"/><path d="M${x - 16} ${y - 8} q16 -26 32 0 Z" fill="#FF2E88"/><circle cx="${x - 4}" cy="${y - 14}" r="3" fill="#FFFFFF"/></g>`;
+    else if (r() > .6) s += `<circle cx="${x}" cy="${y}" r="7" fill="${r() > .5 ? '#FF5BD8' : '#FFE53B'}" stroke="#000" stroke-width="3"/>`;
+    else s += `<path d="M${x - 10} ${y} l4 -14 l4 14 l4 -16 l4 16" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>`;
+  }
+  s += `</g>`;
+  return s;
+}
+
+function renderScene(key, selectedId) {
+  const list = travelersIn(key);
+  const W = sceneWidth(list.length);
+  const wrap = $('boardWrap'), scroll = $('sceneScroll'), svg = $('scene');
+  const h = Math.round(wrap.clientWidth * SCENE_H / 1000);
+  svg.setAttribute('viewBox', `0 0 ${W} ${SCENE_H}`);
+  svg.style.height = h + 'px'; svg.style.width = Math.round(h * W / SCENE_H) + 'px';
+  svg.setAttribute('aria-label', `${PLACES[key].name} scene with ${list.length} visitors`);
+  svg.innerHTML = sceneArt(key, W); // static art only, no user data
+  const layer = sv('g');
+  if (!list.length) {
+    const g = sv('g', { transform: `translate(${W / 2} 400) rotate(-2)` });
+    g.append(sv('rect', { x: -235, y: -38, width: 470, height: 76, rx: 12, fill: '#000' }));
+    g.append(sv('rect', { x: -240, y: -44, width: 470, height: 76, rx: 12, fill: '#FFFFFF', stroke: '#000', 'stroke-width': 5 }));
+    const t = sv('text', { x: -5, y: -4, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-family': 'Fredoka, "Arial Rounded MT Bold", sans-serif', 'font-size': 30, fill: '#000' }); t.textContent = 'No visitors yet!'; g.append(t);
+    layer.append(g);
+  }
+  list.forEach((t, i) => {
+    const x = FIRST_X + i * GAP;
+    const g = sv('g', { class: 'visitor', transform: `translate(${x} 0)`, tabindex: 0, role: 'button', 'aria-label': `${t.name || 'Traveler'}: read about this traveler` });
+    g.append(sv('ellipse', { cx: 0, cy: FEET + 4, rx: 78, ry: 14, fill: 'rgba(0,0,0,.28)' }));
+    const fig = sv('g', { filter: 'url(#sticker)' });
+    if (t.sample) fig.append(sv('use', { href: '#char-' + t.id, x: -88, y: FEET - 258, width: 176, height: 255 }));
+    else {
+      const src = imgSrc(t);
+      if (src) { const img = sv('image', { href: src, x: -105, y: FEET - 250, width: 210, height: 250, preserveAspectRatio: 'xMidYMax meet' }); img.addEventListener('error', () => { img.remove(); const e = sv('text', { x: 0, y: FEET - 10, 'text-anchor': 'middle', 'font-size': 150 }); e.textContent = '🧳'; fig.append(e); }); fig.append(img); }
+      else { const e = sv('text', { x: 0, y: FEET - 10, 'text-anchor': 'middle', 'font-size': 150 }); e.textContent = '🧳'; fig.append(e); }
+    }
+    g.append(fig);
+    const sel = selectedId != null && t.id === selectedId;
+    const nm = (t.name || 'Traveler').slice(0, 14);
+    const tw = Math.max(120, nm.length * 17 + 36);
+    g.append(sv('rect', { x: -tw / 2 + 4, y: FEET + 22, width: tw, height: 44, rx: 8, fill: '#000' }));
+    g.append(sv('rect', { class: 'tag', x: -tw / 2, y: FEET + 17, width: tw, height: 44, rx: 8, fill: sel ? '#FFE53B' : '#FFFFFF', stroke: '#000', 'stroke-width': 4 }));
+    const label = sv('text', { x: 0, y: FEET + 40, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-family': 'Fredoka, "Arial Rounded MT Bold", sans-serif', 'font-size': 22, fill: '#000' });
+    label.textContent = nm; g.append(label);
+    if (sel) {
+      const arrow = sv('g', { class: 'bob' });
+      arrow.append(sv('polygon', { points: `-26,${FEET - 300} 26,${FEET - 300} 0,${FEET - 262}`, fill: '#FFE53B', stroke: '#000', 'stroke-width': 5, 'stroke-linejoin': 'round' }));
+      g.append(arrow);
+    }
+    const open = () => selectVisitor(key, t);
+    g.addEventListener('click', open);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    layer.append(g);
+  });
+  svg.append(layer);
+  $('sceneTitle').textContent = `The ${PLACES[key].name.toLowerCase()}`;
+  return { W, scale: h / SCENE_H };
+}
+
+function showScene(key, selectedId, scrollTo) {
+  $('board').style.display = 'none';
+  $('sceneScroll').hidden = false; $('sceneUi').hidden = false;
+  const { scale } = renderScene(key, selectedId);
+  const sc = $('sceneScroll');
+  if (scrollTo != null) {
+    const list = travelersIn(key), i = list.findIndex(t => t.id === scrollTo);
+    if (i >= 0) sc.scrollTo({ left: Math.max(0, (FIRST_X + i * GAP) * scale - sc.clientWidth / 2), behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+}
+function hideScene() { $('board').style.display = ''; $('sceneScroll').hidden = true; $('sceneUi').hidden = true; }
+
+function hideScene() { $('board').style.display = ''; $('sceneScroll').hidden = true; $('sceneUi').hidden = true; }
+function selectVisitor(key, t) { S.view = { type: 'traveler', key, t }; renderPanel(); showScene(key, t.id, null); }
+
+// ================= think timer =================
+function beep() { try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); [0, .18, .36].forEach((d, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = i === 2 ? 880 : 660; g.gain.setValueAtTime(.14, ctx.currentTime + d); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + d + .16); o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + d); o.stop(ctx.currentTime + d + .17); }); } catch (e) { /* no sound */ } }
+function startTimer() { stopTimer(); S.timer = { left: 20, id: setInterval(() => { S.timer.left--; const n = $('timerNum'); if (n) n.textContent = S.timer.left; if (S.timer.left <= 0) { stopTimer(); beep(); renderPanel(); } }, 1000) }; renderPanel(); }
+function stopTimer() { if (S.timer) { clearInterval(S.timer.id); S.timer = null; } }
+// ================= panel =================
+function renderPanel() { const p = $('panel'); p.replaceChildren(); if (S.mode === 'play') renderPlay(p); else renderMapPanel(p); }
+function dots() { const p = placed(); return el('div', { class: 'progress', 'aria-label': `${SAMPLES.filter(s => p[s.id]).length} of ${SAMPLES.length} travelers arrived` }, ...SAMPLES.map(s => el('span', { class: p[s.id] ? 'done' : s.id === S.sel ? 'now' : '', 'aria-hidden': 'true', text: '★' }))); }
+function arrivedCount() { const p = placed(); return SAMPLES.filter(s => p[s.id]).length; }
+function charSvg(id, viewBox) {
+  const s = document.createElementNS(svgNS, 'svg'); s.setAttribute('viewBox', viewBox); s.setAttribute('aria-hidden', 'true');
+  s.append(sv('use', { href: '#char-' + id, width: 200, height: 290 }));
+  return s;
+}
+function avatarFor(t) {
+  const a = el('div', { class: 'avatar', 'aria-hidden': 'true' });
+  if (t.sample) a.append(charSvg(t.id, '40 14 120 120'));
+  else { const src = imgSrc(t); if (src) { const img = el('img', { src, alt: '' }); img.addEventListener('error', () => { a.textContent = '🧳'; }); a.append(img); } else a.textContent = '🧳'; }
+  return a;
+}
+function renderPlay(p) {
+  const r = S.result, t = currentSample();
+  if (r && r.ok && t) {
+    const P = PLACES[t.dest], st = sampleT(t);
+    p.append(el('div', { class: 'top-row' }, el('span', { class: 'note pix', text: `${arrivedCount()} of ${SAMPLES.length} arrived` }), dots()));
+    p.append(el('div', { class: 'who' }, avatarFor(st), el('h2', { class: 'hand', text: `${t.name} is going to the ${P.name.toLowerCase()}!` })));
+    const seven = cardLines(st).rows.find(x => x.n === 7);
+    p.append(el('div', { class: 'result good' }, el('h3', { class: 'pix', text: 'Correct!' }),
+      el('div', { class: 'card-lines', style: 'margin:0 0 10px' }, el('p', {}, el('span', { class: 'n', text: '7.' }), ...partsNodes(seven.parts))),
+      el('p', { style: 'margin:0 0 6px', text: 'Now explain your answer. Say it together:' }),
+      el('div', { class: 'strip', text: `We choose the ${P.name.toLowerCase()} because ${t.name} loves ${t.blanks.love1} and ${t.blanks.love2}.` })));
+    p.append(el('div', { class: 'row-actions' }, el('button', { class: 'btn primary', type: 'button', text: gameDone() ? 'Finish 🎉' : '✈️ Back to the airport', onclick: () => { S.result = null; S.sel = null; renderAll(); } })));
+    return;
+  }
+  if (gameDone()) return renderFinale(p);
+  if (!t) return renderAirportPlay(p);
+  const st = sampleT(t);
+  p.append(el('button', { class: 'back', type: 'button', text: '◀ Airport', onclick: () => { S.sel = null; S.result = null; stopTimer(); renderAll(); } }));
+  p.append(el('div', { class: 'who' }, avatarFor(st), el('h2', { class: 'hand', text: t.name })));
+  const bub = el('div', { class: 'bubble' }, renderCardLines(st, { hide7: true, challengeInline: true }));
+  bub.append(el('p', { class: 'mystery' }, el('span', { class: 'n', text: '7.' }), 'I want to go to the ', el('strong', { text: '???' }), '…'));
+  p.append(bub);
+  const tools = el('div', { class: 'tools' });
+  if (S.timer) tools.append(el('span', { class: 'btn small', role: 'timer', 'aria-label': 'Seconds left' }, el('span', { class: 'timer', id: 'timerNum', text: String(S.timer.left) }), ' sec'));
+  else tools.append(el('button', { class: 'btn small', type: 'button', text: '⏱️ 20-second think time', onclick: startTimer }));
+  p.append(tools);
+  if (r && !r.ok) p.append(el('div', { class: 'result bad' }, el('h3', { class: 'pix', text: 'Not quite!' }), el('p', { style: 'margin:0', text: `${t.name} doesn’t want to go to the ${r.key}. Read the clues again and try another place.` })));
+  p.append(el('p', { class: 'ask', text: `Where should ${t.name} go? Drag ${t.name} to a place, or tap the place.` }));
+  p.append(el('div', { class: 'row-actions' }, el('button', { class: 'btn hot', type: 'button', text: '✨ Show the answer', onclick: showAnswer })));
+}
+function renderAirportPlay(p) {
+  const wait = waitingSamples();
+  p.append(el('div', { class: 'top-row' }, el('span', { class: 'note pix', text: `${arrivedCount()} of ${SAMPLES.length} arrived` }), dots()));
+  p.append(el('h2', { class: 'hand', style: 'margin:0;font-size:32px', text: 'Who’s at the airport?' }));
+  p.append(el('p', { class: 'def', text: 'Click a traveler to meet them. Then help them choose a place!' }));
+  p.append(el('div', { class: 'gallery' }, ...wait.map(t => el('button', { class: 'tile', type: 'button', onclick: () => { selectSample(t); renderTokens(); } }, avatarFor(t), el('span', { class: 'nm', text: t.name })))));
+  if (S.hint) p.append(el('p', { class: 'hint', text: 'First click a traveler at the airport. Then choose a place for them.' }));
+}
+function renderFinale(p) {
+  p.append(el('div', { class: 'top-row' }, el('span', { class: 'note pix', text: `All ${SAMPLES.length} arrived!` }), dots()));
+  p.append(el('h2', { class: 'hand', style: 'margin:0 0 4px;font-size:32px;line-height:1.2', text: 'Now make your own traveler!' }));
+  p.append(el('p', { style: 'margin:0', text: 'Fill in the blanks on your card. Then draw your traveler:' }));
+  p.append(el('ol', { class: 'frames' }, ...['Hello! My name is ______.', 'I am ___ years old. I am from ______.', 'I love ______ and ______.', 'I don’t like ______.', 'My favorite activity is ______.', 'In my bag, I have ______ and ______.', 'I want to go to the ______ because ______.', 'Challenge: one more sentence about your traveler.'].map(f => el('li', { text: f }))));
+  p.append(el('p', { class: 'note pix', style: 'margin:0', text: 'Word bank' }));
+  p.append(el('div', { class: 'chips' }, ...WORD_BANK.map(w => el('span', { class: 'chip', text: w }))));
+  p.append(el('div', { class: 'row-actions' }, el('button', { class: 'btn primary', type: 'button', text: '🗺️ Explore the map', onclick: () => setMode('map') })));
+}
+function renderMapPanel(p) {
+  const v = S.view;
+  if (v.type === 'place') return renderPlacePanel(p, v.key);
+  if (v.type === 'traveler') return renderTravelerPanel(p, v.t);
+  if (v.type === 'airport') return renderAirportPanel(p);
+  p.append(el('h2', { class: 'hand', style: 'margin:0;font-size:34px', text: currentClass().name }));
+  p.append(el('p', { class: 'def', text: 'Tap a place to visit it and meet the travelers.' }));
+  const list = el('div', { class: 'place-list' });
+  for (const key of ORDER) { const P = PLACES[key]; list.append(el('button', { class: 'place-row', type: 'button', onclick: () => openPlace(key) }, el('span', { class: 'dot', style: `background:${P.color}` }), el('span', { class: 'nm hand', text: P.name }), el('span', { class: 'ct', text: String(travelersIn(key).length) }))); }
+  const w = atAirport().length;
+  if (w) list.append(el('button', { class: 'place-row', type: 'button', onclick: openAirport }, el('span', { class: 'dot', style: 'background:var(--yellow)' }), el('span', { class: 'nm hand', text: 'Airport' }), el('span', { class: 'ct', text: String(w) })));
+  p.append(list);
+}
+function renderPlacePanel(p, key) {
+  const P = PLACES[key], list = travelersIn(key);
+  p.append(el('button', { class: 'back', type: 'button', text: '◀ All places', onclick: goHome }));
+  p.append(el('div', { class: 'place-title' }, el('span', { style: `width:32px;height:32px;border-radius:50%;border:4px solid #000;background:${P.color};flex:none` }), el('h2', { class: 'hand', text: P.name })));
+  p.append(el('p', { class: 'def', text: P.def }));
+  if (!list.length) { p.append(el('div', { class: 'empty', text: `No visitors at the ${key} yet.` })); return; }
+  p.append(el('p', { class: 'note', style: 'margin:0 0 8px', text: `${list.length} ${list.length === 1 ? 'visitor' : 'visitors'}. Tap one to read about them.` }));
+  p.append(el('div', { class: 'gallery' }, ...list.map(t => el('button', { class: 'tile', type: 'button', onclick: () => { S.view = { type: 'traveler', key, t }; renderPanel(); showScene(key, t.id, t.id); } }, avatarFor(t), el('span', { class: 'nm', text: t.name })))));
+}
+function renderAirportPanel(p) {
+  p.append(el('button', { class: 'back', type: 'button', text: '◀ All places', onclick: goHome }));
+  p.append(el('h2', { class: 'hand', style: 'margin:0;font-size:36px', text: 'Airport' }));
+  const list = atAirport();
+  p.append(el('p', { class: 'def', text: list.length ? 'These travelers are waiting for their trip.' : 'Nobody is waiting at the airport.' }));
+  if (list.length) p.append(el('div', { class: 'gallery' }, ...list.map(t => el('button', { class: 'tile', type: 'button', onclick: () => openTraveler(t) }, avatarFor(t), el('span', { class: 'nm', text: t.name })))));
+}
+function renderTravelerPanel(p, t) {
+  const P = PLACES[t.dest];
+  p.append(el('button', { class: 'back', type: 'button', text: t.waiting ? '◀ Airport' : `◀ ${P.name}`, onclick: () => { if (t.waiting) openAirport(); else openPlace(t.dest); } }));
+  const card = el('div', { class: 'tcard' });
+  card.append(el('div', { class: 'tcard-head' }, el('span', { class: 'hand tcard-title', text: 'My Traveler' }), el('span', { class: 'note', text: t.waiting ? 'Waiting at the airport' : `Visiting the ${t.dest}` })));
+  card.append(el('div', { class: 'tab pix', text: '1. About my traveler' }));
+  card.append(renderCardLines(t, { ticks: true }));
+  card.append(el('div', { class: 'tab pix', text: '2. Draw your traveler' }));
+  const pic = el('div', { class: 'draw-box' });
+  if (t.sample) pic.append(charSvg(t.id, '0 0 200 290'));
+  else { const src = imgSrc(t); if (src) { const img = el('img', { src, alt: `${t.name}’s drawing` }); img.addEventListener('error', () => { pic.textContent = '🧳'; }); pic.append(img); } else pic.textContent = '🧳'; }
+  card.append(pic);
+  const ch = challengeNode(t); if (ch) card.append(ch);
+  p.append(card);
+  const actions = el('div', { class: 'row-actions' });
+  const scan = !t.sample && scanSrc(t);
+  if (scan) actions.append(el('button', { class: 'btn small', type: 'button', text: 'See the scan', onclick: () => { $('photoImg').src = scan; $('photoDlg').showModal(); } }));
+  if (actions.childNodes.length) p.append(actions);
+}
+
+// ================= navigation =================
+function pressMenu() { $('modePlay').setAttribute('aria-pressed', String(S.mode === 'play')); $('modeMap').setAttribute('aria-pressed', String(S.mode === 'map')); }
+function setMode(m) { S.mode = m; S.result = null; S.sel = null; S.hint = false; stopTimer(); S.view = { type: 'home' }; pressMenu(); renderAll(); }
+function enterMap() { if (S.mode !== 'map') { S.mode = 'map'; S.result = null; S.sel = null; stopTimer(); pressMenu(); } }
+function goHome() { S.view = { type: 'home' }; renderAll(); }
+function openPlace(key) { if (S.busyAnim) return; enterMap(); S.view = { type: 'place', key }; renderAll(); }
+function openAirport() { if (S.busyAnim || S.mode === 'play') return; S.view = { type: 'airport' }; renderAll(); }
+function openTraveler(t) { if (S.busyAnim) return; enterMap(); S.view = { type: 'traveler', key: t.dest, t }; renderAll(); if (!t.waiting) showScene(t.dest, t.id, t.id); }
+function renderAll() {
+  renderSigns(); renderTokens(); renderPanel();
+  const v = S.view;
+  if (S.mode === 'map' && v.type === 'place') showScene(v.key, null, null);
+  else if (S.mode === 'map' && v.type === 'traveler' && !v.t.waiting) showScene(v.t.dest, v.t.id, null);
+  else hideScene();
+}
+
+// ================= classes UI =================
+function renderClassSelect() {
+  const sel = $('classSel'); sel.replaceChildren();
+  for (const c of classList()) sel.append(el('option', { value: c.id, text: c.name, selected: c.id === S.classId ? true : null }));
+}
+function renderClassTools() {
+  const box = $('classList'); box.replaceChildren();
+  for (const c of classList()) {
+    const input = el('input', { type: 'text', value: c.name, maxlength: 40, 'aria-label': `Name of ${c.name}` });
+    const row = el('div', { class: 'class-row' }, input,
+      el('button', { class: 'btn small', type: 'button', text: 'Rename', onclick: () => { const n = input.value.trim().slice(0, 40); if (!n) return; const names = store.get('tga-names', {}); names[c.id] = n; store.set('tga-names', names); renderClassSelect(); renderClassTools(); renderPanel(); $('toolsNote').textContent = `Renamed to ${n}.`; } }));
+    if (c.local) row.append(el('button', { class: 'btn small hot', type: 'button', text: 'Delete', onclick: () => {
+      if (!confirm(`Delete ${c.name}?`)) return;
+      store.set('tga-local-classes', store.get('tga-local-classes', []).filter(x => x.id !== c.id));
+      try { localStorage.removeItem('tga-progress:' + c.id); } catch (e) { /* ignore */ }
+      if (S.classId === c.id) switchClass(classList()[0].id); else { renderClassSelect(); renderClassTools(); }
+    } }));
+    box.append(row);
+  }
+}
+function addClass() {
+  const name = $('newClassName').value.trim().slice(0, 40);
+  if (!name) { $('toolsNote').textContent = 'Type a class name first.'; return; }
+  const id = 'local-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) + '-' + Math.random().toString(36).slice(2, 6);
+  const local = store.get('tga-local-classes', []); local.push({ id, name }); store.set('tga-local-classes', local);
+  $('newClassName').value = ''; switchClass(id); renderClassTools(); $('toolsNote').textContent = `Added ${name}. Its travelers start at the airport.`;
+}
+function switchClass(id) {
+  S.classId = id; store.set('tga-last-class', id);
+  S.result = null; S.sel = null; S.hint = false; S.view = { type: 'home' }; stopTimer();
+  renderClassSelect(); renderAll();
+}
+function resetGame() { savePlaced({}); S.sel = null; S.result = null; $('toolsNote').textContent = `All ${SAMPLES.length} travelers are back at the airport.`; setMode('play'); }
+
+// ================= wiring + boot =================
+function wire() {
+  $('modePlay').addEventListener('click', () => setMode('play'));
+  $('modeMap').addEventListener('click', () => setMode('map'));
+  $('classSel').addEventListener('change', (e) => switchClass(e.target.value));
+  $('teacherBtn').addEventListener('click', () => { renderClassTools(); $('toolsNote').textContent = ''; $('teacherDlg').showModal(); });
+  document.querySelectorAll('dialog [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+  $('addClass').addEventListener('click', addClass);
+  $('newClassName').addEventListener('keydown', (e) => { if (e.key === 'Enter') addClass(); });
+  $('resetGame').addEventListener('click', () => { resetGame(); $('teacherDlg').close(); });
+  $('sceneBack').addEventListener('click', goHome);
+  $('scrollLeft').addEventListener('click', () => { const s = $('sceneScroll'); s.scrollBy({ left: -s.clientWidth * .7, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+  $('scrollRight').addEventListener('click', () => { const s = $('sceneScroll'); s.scrollBy({ left: s.clientWidth * .7, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+  let rz = null;
+  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!$('sceneScroll').hidden) renderAll(); }, 150); });
+}
+const last = store.get('tga-last-class', null);
+S.classId = classList().find(c => c.id === last) ? last : classList()[0].id;
+buildBoard(); wire(); renderClassSelect(); renderAll();
+})();
+
+</script>
+</body>
+</html>
