@@ -3,16 +3,22 @@
 A board-game map for Unit 7 (On the Go), Part A.
 
 ## Put it on GitHub Pages
-1. Make a new repository and upload `index.html` (and the `travelers/` folder once it has pictures).
+1. Make a new repository (or open your existing one) and upload everything in this folder: `index.html`, `README.md`, and the `travelers/` and `scans/` folders. Keep the folders exactly as they are.
 2. In the repository, open **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
 3. After a minute the game is live at `https://<your-username>.github.io/<repository-name>/`.
 
 ## Classes
 - Use the **Class** menu at the top to switch classes. Every class starts with the same 4 travelers at the airport.
-- **Teacher tools** lets you rename a class (for example, M2/11), add a class, or reset a class's game.
+- **Teacher tools** lets you rename a class, add a class, or reset a class's game.
   Names and game progress are saved in the browser you use.
 
 ## Student travelers
-Student travelers live in the `CLASSES` list at the top of the script in `index.html`.
-Their drawings go in `travelers/<class>/`, and their scans in `scans/<class>/`.
-Send the scanned cards to Claude with the class name, and it will add them for you.
+- Student travelers live in the `CLASSES` list at the top of the script in `index.html`.
+- **M2/10** has 27 travelers. In **Explore map**, tap **All travelers**, then use ◀ ▶ or the arrow keys to go through them in card-number order.
+- Each student's files are in `travelers/<class>/` and `scans/<class>/`:
+  - `name-drawing.jpg`: the whole drawing box from the card
+  - `name.png`: the traveler cut out as a sticker (only when the drawing has a clear person or character)
+  - `name-face.png`: the round avatar crop (same students as `name.png`)
+  - `scans/<class>/name.jpg`: the scanned card
+- Students whose drawing is a landscape get a colored letter badge and appear in the scene as a postcard.
+- Send the scanned cards for another class to Claude with the class name, and it will add them the same way.

@@ -235,6 +235,20 @@ dialog::backdrop { background: rgba(20, 4, 40, .6); }
 </style>
 <style>
 .hint { background: var(--paper-2); border: 3px dashed #000; border-radius: 14px; padding: 8px 12px; margin: 10px 0 0; }
+.avatar.cut img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.avatar.badge { font-size: 58px; line-height: 1; }
+.tile .avatar.badge { font-size: 40px; }
+.avatar.badge span { transform: translateY(2px); }
+.tile .where { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; color: #5B4A75; }
+.tile .mini { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #000; }
+.card-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.card-nav .back { margin: 0; }
+.stepper { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; }
+.stepper .btn { width: 44px; height: 38px; padding: 0; box-shadow: 2px 2px 0 #000; }
+.place-row.all-row { background: #FFE0F4; }
+.scroll-btn:active { transform: translate(2px, calc(-50% + 2px)); }
+.scroll-btn:disabled { opacity: .35; cursor: default; }
+.scroll-btn:disabled:active { transform: translateY(-50%); box-shadow: 3px 3px 0 #000; }
 .class-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
 .class-row input, #newClassName { flex: 1; min-width: 0; width: 100%; border: 3px solid #000; border-radius: 12px; padding: 6px 10px; background: var(--paper-2); font-size: 19px; }
 </style>
@@ -462,6 +476,35 @@ dialog::backdrop { background: rgba(20, 4, 40, .6); }
 //  this file (on GitHub), e.g. travelers/m2-11/anna.png
 // =====================================================================
 const CLASSES = [
+  { id: 'm2-10', name: 'M2/10', students: [
+    {'no': 23, 'name': 'Ploy', 'dest': 'lake', 'drawing': 'travelers/m2-10/ploy-drawing.jpg', 'scan': 'scans/m2-10/ploy.jpg', 'blanks': {'age': '14', 'love1': 'soaking in water', 'love2': 'fish', 'dislike': 'hot weather', 'activity': 'soaking in water', 'bag1': 'fishing rods', 'bag2': 'clothes', 'because': 'it’s cool and comfortable', 'from': 'Thailand'}},
+    {'no': 4, 'name': 'John', 'dest': 'lake', 'image': 'travelers/m2-10/john.png', 'face': 'travelers/m2-10/john-face.png', 'drawing': 'travelers/m2-10/john-drawing.jpg', 'scan': 'scans/m2-10/john.jpg', 'blanks': {'age': '15', 'love1': 'cycling', 'love2': 'swimming', 'dislike': 'hot weather', 'activity': 'fishing', 'bag1': 'food', 'bag2': 'water', 'from': 'England'}},
+    {'no': 8, 'name': 'Ryu', 'dest': 'lake', 'drawing': 'travelers/m2-10/ryu-drawing.jpg', 'scan': 'scans/m2-10/ryu.jpg', 'blanks': {'age': '14', 'love1': 'sightseeing', 'love2': 'swimming', 'dislike': 'hot weather', 'activity': 'swimming', 'bag1': 'a swimsuit', 'bag2': 'goggles', 'because': 'it’s chill and quiet', 'extra': 'Big mountain with lake', 'from': 'Thailand'}},
+    {'no': 12, 'name': 'Foto', 'dest': 'desert', 'image': 'travelers/m2-10/foto.png', 'face': 'travelers/m2-10/foto-face.png', 'drawing': 'travelers/m2-10/foto-drawing.jpg', 'scan': 'scans/m2-10/foto.jpg', 'blanks': {'age': '14', 'love1': 'listening to music', 'love2': 'drawing', 'dislike': 'people that treat others less than human', 'activity': 'drawing', 'bag1': 'a sketchbook', 'bag2': 'a water bottle', 'because': 'Chile is a desert', 'extra': 'Not so empty desert', 'from': 'Thailand'}},
+    {'no': 11, 'name': 'Phatter', 'dest': 'river', 'drawing': 'travelers/m2-10/phatter-drawing.jpg', 'scan': 'scans/m2-10/phatter.jpg', 'blanks': {'age': '13', 'love1': 'water', 'love2': 'animals', 'dislike': 'the desert', 'activity': 'fishing', 'bag1': 'a fishing rod', 'bag2': 'a lure', 'because': 'it’s beautiful', 'extra': 'Water', 'from': 'Thailand'}},
+    {'no': 7, 'name': 'Arty', 'dest': 'forest', 'image': 'travelers/m2-10/arty.png', 'face': 'travelers/m2-10/arty-face.png', 'drawing': 'travelers/m2-10/arty-drawing.jpg', 'scan': 'scans/m2-10/arty.jpg', 'blanks': {'age': '13', 'love1': 'nature', 'love2': 'peaceful places', 'dislike': 'hot and dry places', 'activity': 'jogging', 'bag1': 'an axe', 'bag2': 'a tent', 'extra': 'I feel very happy!', 'from': 'Thailand'}},
+    {'no': null, 'name': 'Bank', 'dest': 'forest', 'image': 'travelers/m2-10/bank.png', 'face': 'travelers/m2-10/bank-face.png', 'drawing': 'travelers/m2-10/bank-drawing.jpg', 'scan': 'scans/m2-10/bank.jpg', 'blanks': {'age': '14', 'love1': 'hunting animals', 'love2': 'being patient', 'dislike': 'getting disturbed when I’m hunting', 'activity': 'shooting', 'bag1': 'a bolt-action rifle with 10+1', 'bag2': 'a bayonet', 'because': 'I can hunt animals without getting disturbed', 'extra': 'If you make even the slightest move, you’re dead', 'from': 'Thailand'}},
+    {'no': 5, 'name': 'Folk', 'dest': 'river', 'image': 'travelers/m2-10/folk.png', 'face': 'travelers/m2-10/folk-face.png', 'drawing': 'travelers/m2-10/folk-drawing.jpg', 'scan': 'scans/m2-10/folk.jpg', 'blanks': {'age': '13', 'love1': 'mountains', 'love2': 'rivers', 'dislike': 'the desert', 'activity': 'going for a walk', 'bag1': 'a coat', 'bag2': 'gloves', 'because': 'it has a good atmosphere', 'extra': 'I feel happy right now!', 'from': 'Thailand'}},
+    {'no': 19, 'name': 'Tonhom', 'dest': 'lake', 'image': 'travelers/m2-10/tonhom.png', 'face': 'travelers/m2-10/tonhom-face.png', 'drawing': 'travelers/m2-10/tonhom-drawing.jpg', 'scan': 'scans/m2-10/tonhom.jpg', 'blanks': {'age': '14', 'love1': 'taking photos', 'love2': 'sitting alone in silence', 'dislike': 'hot weather and chaos', 'activity': 'listening to music', 'bag1': 'earphones', 'bag2': 'a wallet', 'because': 'I enjoy peace and quiet', 'extra': 'I’m happy to go to the lake and stay alone!', 'from': 'Thailand'}},
+    {'no': 17, 'name': 'Tangmo', 'dest': 'river', 'drawing': 'travelers/m2-10/tangmo-drawing.jpg', 'scan': 'scans/m2-10/tangmo.jpg', 'blanks': {'age': '14', 'love1': 'Byeon Woo-seok', 'love2': 'watching K-dramas', 'dislike': 'avocado', 'activity': 'watching a concert', 'bag1': 'a camera', 'bag2': 'sunglasses', 'because': 'it’s beautiful', 'extra': 'I love river', 'from': 'Korea'}},
+    {'no': 21, 'name': 'Namnuea', 'dest': 'forest', 'drawing': 'travelers/m2-10/namnuea-drawing.jpg', 'scan': 'scans/m2-10/namnuea.jpg', 'blanks': {'age': '14', 'love1': 'arno', 'love2': 'sleeping', 'dislike': 'homework', 'activity': 'watching a concert', 'bag1': 'a water bottle', 'bag2': 'a tent', 'because': 'I like to see nature', 'extra': 'I love forest', 'from': 'Korea'}},
+    {'no': 26, 'name': 'Fortune', 'dest': 'river', 'image': 'travelers/m2-10/fortune.png', 'face': 'travelers/m2-10/fortune-face.png', 'drawing': 'travelers/m2-10/fortune-drawing.jpg', 'scan': 'scans/m2-10/fortune.jpg', 'blanks': {'age': '14', 'love1': 'silence', 'love2': 'cold weather', 'dislike': 'hot weather', 'activity': 'lying down', 'bag1': 'my jacket', 'bag2': 'my sketchbook', 'because': 'it’s quiet', 'extra': 'I’m human', 'from': 'Thailand'}},
+    {'no': 3, 'name': 'Orca', 'dest': 'lake', 'image': 'travelers/m2-10/orca.png', 'face': 'travelers/m2-10/orca-face.png', 'drawing': 'travelers/m2-10/orca-drawing.jpg', 'scan': 'scans/m2-10/orca.jpg', 'blanks': {'age': '14', 'love1': 'fishing', 'love2': 'swimming', 'dislike': 'hot weather', 'activity': 'swimming', 'bag1': 'a swimsuit', 'bag2': 'a fishing rod', 'because': 'it’s quiet', 'from': 'Thailand'}},
+    {'no': 6, 'name': 'Order', 'dest': 'river', 'image': 'travelers/m2-10/order.png', 'face': 'travelers/m2-10/order-face.png', 'drawing': 'travelers/m2-10/order-drawing.jpg', 'scan': 'scans/m2-10/order.jpg', 'blanks': {'age': '14', 'love1': 'sleeping', 'love2': 'eating', 'dislike': 'homework', 'activity': 'watching a concert', 'bag1': 'a camera', 'from': 'Thailand'}},
+    {'no': 11, 'name': 'Purit', 'dest': 'river', 'image': 'travelers/m2-10/purit.png', 'face': 'travelers/m2-10/purit-face.png', 'drawing': 'travelers/m2-10/purit-drawing.jpg', 'scan': 'scans/m2-10/purit.jpg', 'blanks': {'age': '14', 'love1': 'camping', 'love2': 'boating', 'dislike': 'Man United', 'activity': 'fishing', 'bag1': 'a tent', 'bag2': 'a flashlight', 'because': 'I like swimming and fishing', 'from': 'Thailand'}},
+    {'no': 22, 'name': 'Nori', 'dest': 'river', 'image': 'travelers/m2-10/nori.png', 'face': 'travelers/m2-10/nori-face.png', 'drawing': 'travelers/m2-10/nori-drawing.jpg', 'scan': 'scans/m2-10/nori.jpg', 'blanks': {'age': '14', 'love1': 'sleeping', 'love2': 'dolls', 'dislike': 'insects', 'activity': 'dancing', 'bag1': 'a blanket', 'bag2': 'a Yoda doll', 'because': 'I like playing in the water', 'from': 'Thailand'}},
+    {'no': null, 'name': 'Kawee', 'dest': 'forest', 'image': 'travelers/m2-10/kawee.png', 'face': 'travelers/m2-10/kawee-face.png', 'drawing': 'travelers/m2-10/kawee-drawing.jpg', 'scan': 'scans/m2-10/kawee.jpg', 'blanks': {'age': '14', 'love1': 'noodles', 'love2': 'weather', 'dislike': 'peppers', 'activity': 'flying a kite', 'bag1': 'food', 'bag2': 'a lighter', 'because': 'it’s beautiful', 'from': 'Thailand'}},
+    {'no': 24, 'name': 'Aungaing', 'dest': 'river', 'drawing': 'travelers/m2-10/aungaing-drawing.jpg', 'scan': 'scans/m2-10/aungaing.jpg', 'blanks': {'age': '13', 'love1': 'the beach', 'love2': 'mountains', 'dislike': 'the desert', 'activity': 'climbing', 'bag1': 'a map, a camera', 'bag2': 'bottles', 'because': 'I like nature', 'from': 'Thailand'}},
+    {'no': 16, 'name': 'Cartoon', 'dest': 'forest', 'image': 'travelers/m2-10/cartoon.png', 'face': 'travelers/m2-10/cartoon-face.png', 'drawing': 'travelers/m2-10/cartoon-drawing.jpg', 'scan': 'scans/m2-10/cartoon.jpg', 'blanks': {'age': '14', 'love1': 'sleeping', 'love2': 'playing games', 'dislike': 'snakes', 'activity': 'playing games', 'bag1': 'a blanket', 'bag2': 'a tent', 'because': 'I want to go and explore living things', 'from': 'Thailand'}},
+    {'no': 10, 'name': 'Phupha', 'dest': 'river', 'image': 'travelers/m2-10/phupha.png', 'face': 'travelers/m2-10/phupha-face.png', 'drawing': 'travelers/m2-10/phupha-drawing.jpg', 'scan': 'scans/m2-10/phupha.jpg', 'blanks': {'age': '13', 'love1': 'cold weather', 'love2': 'DIY', 'dislike': 'homework', 'activity': 'DIY', 'bag1': 'a swimsuit', 'bag2': 'a pencil', 'because': 'I want to play in the water', 'from': 'Thailand'}},
+    {'no': 25, 'name': 'Pang', 'dest': 'forest', 'image': 'travelers/m2-10/pang.png', 'face': 'travelers/m2-10/pang-face.png', 'drawing': 'travelers/m2-10/pang-drawing.jpg', 'scan': 'scans/m2-10/pang.jpg', 'blanks': {'age': '14', 'love1': 'sleeping', 'love2': 'taking photos', 'dislike': 'hot weather', 'activity': 'listening to music', 'bag1': 'a camera', 'bag2': 'water', 'because': 'it’s beautiful', 'extra': 'I’m cute', 'from': 'Thailand'}},
+    {'no': 27, 'name': 'Oun', 'dest': 'lake', 'drawing': 'travelers/m2-10/oun-drawing.jpg', 'scan': 'scans/m2-10/oun.jpg', 'blanks': {'age': '14', 'love1': 'swimming', 'love2': 'cold weather', 'dislike': 'hot weather', 'activity': 'swimming', 'bag1': 'water', 'bag2': 'goggles', 'because': 'I like swimming', 'extra': 'I’m happy to go to the lake', 'from': 'Thailand'}},
+    {'no': 20, 'name': 'Park Hyung-Thua', 'dest': 'lake', 'image': 'travelers/m2-10/park-hyung-thua.png', 'face': 'travelers/m2-10/park-hyung-thua-face.png', 'drawing': 'travelers/m2-10/park-hyung-thua-drawing.jpg', 'scan': 'scans/m2-10/park-hyung-thua.jpg', 'blanks': {'age': '14', 'love1': 'the sea', 'love2': 'mountains', 'dislike': 'the desert', 'activity': 'sightseeing', 'bag1': 'a camera', 'bag2': 'a cap', 'because': 'it is beautiful', 'extra': 'I love the lake', 'from': 'Thailand'}},
+    {'no': 30, 'name': 'August', 'dest': 'forest', 'image': 'travelers/m2-10/august.png', 'face': 'travelers/m2-10/august-face.png', 'drawing': 'travelers/m2-10/august-drawing.jpg', 'scan': 'scans/m2-10/august.jpg', 'blanks': {'age': '14', 'love1': 'hiking', 'love2': 'camping', 'dislike': 'reptiles', 'activity': 'taking photos', 'bag1': 'a water bottle', 'bag2': 'a tent', 'because': 'I like to see nature', 'extra': 'I am excited for my trip', 'from': 'Thailand'}},
+    {'no': 29, 'name': 'Bella', 'dest': 'lake', 'image': 'travelers/m2-10/bella.png', 'face': 'travelers/m2-10/bella-face.png', 'drawing': 'travelers/m2-10/bella-drawing.jpg', 'scan': 'scans/m2-10/bella.jpg', 'blanks': {'age': '14', 'love1': 'swimming', 'love2': 'mountains', 'dislike': 'fast water', 'activity': 'swimming', 'bag1': 'a swim ring', 'bag2': 'goggles', 'because': 'I like swimming and mountains', 'extra': 'I love water', 'from': 'Thailand'}},
+    {'no': 13, 'name': 'Just', 'dest': 'forest', 'image': 'travelers/m2-10/just.png', 'face': 'travelers/m2-10/just-face.png', 'drawing': 'travelers/m2-10/just-drawing.jpg', 'scan': 'scans/m2-10/just.jpg', 'blanks': {'age': '14', 'love1': 'camping', 'love2': 'hiking', 'dislike': 'fast-moving water', 'activity': 'flying a kite', 'bag1': 'a tent', 'bag2': 'a flashlight', 'because': 'it is beautiful', 'from': 'Thailand'}},
+    {'no': 18, 'name': 'Meen', 'dest': 'lake', 'drawing': 'travelers/m2-10/meen-drawing.jpg', 'scan': 'scans/m2-10/meen.jpg', 'blanks': {'age': '14', 'love1': 'drawing', 'love2': 'listening to music', 'dislike': 'worms', 'activity': 'taking photos', 'bag1': 'earphones', 'bag2': 'a wallet', 'because': 'it is very peaceful', 'extra': 'I feel comfortable when I am here', 'from': 'Thailand'}},
+  ] },
   { id: 'my-class', name: 'My class', students: [
     // { name: 'Anna', dest: 'forest', image: 'travelers/my-class/anna.png', scan: 'scans/my-class/anna.jpg',
     //   blanks: { age: '13', from: 'Thailand', love1: 'trees', love2: 'birds', dislike: 'hot weather',
@@ -512,8 +555,12 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable: keep going for this visit */ } },
 };
 const SAFE_SRC = /^(data:image\/(png|jpe?g|webp|gif);|https:\/\/|(\.\/)?[A-Za-z0-9_\-][A-Za-z0-9_\-./]*\.(png|jpe?g|webp|gif)$)/i;
-const imgSrc = (t) => (t && typeof t.image === 'string' && SAFE_SRC.test(t.image)) ? t.image : null;
-const scanSrc = (t) => (t && typeof t.scan === 'string' && SAFE_SRC.test(t.scan)) ? t.scan : null;
+const fileSrc = (p) => (typeof p === 'string' && SAFE_SRC.test(p)) ? p : null;
+const imgSrc = (t) => t ? fileSrc(t.image) : null;                 // cut-out traveler (transparent PNG)
+const drawSrc = (t) => t ? (fileSrc(t.drawing) || fileSrc(t.image)) : null; // the whole drawing box
+const scanSrc = (t) => t ? fileSrc(t.scan) : null;
+const faceSrc = (t) => t ? (fileSrc(t.face) || fileSrc(t.image)) : null;   // square crop for round avatars
+const initial = (t) => (String(t.name || '?').trim()[0] || '?').toUpperCase();
 
 // ================= state =================
 const S = { classId: null, mode: 'play', view: { type: 'home' }, sel: null, result: null, timer: null, busyAnim: false, hint: false };
@@ -531,7 +578,7 @@ function progress() { return store.get('tga-progress:' + S.classId, memory[S.cla
 function placed() { return progress().placed || {}; }
 function savePlaced(p) { const v = { placed: p }; memory[S.classId] = v; store.set('tga-progress:' + S.classId, v); }
 function students() {
-  return (currentClass().students || []).map((s, i) => ({ ...s, id: 's' + i, name: String(s.name || 'Traveler').slice(0, 40), dest: PLACES[s.dest] ? s.dest : 'forest', blanks: s.blanks || {}, waiting: !!s.waiting, sample: false }));
+  return (currentClass().students || []).slice().sort((a, b) => (a.no == null ? 999 : a.no) - (b.no == null ? 999 : b.no)).map((s, i) => ({ ...s, id: 's' + i, name: String(s.name || 'Traveler').slice(0, 40), dest: PLACES[s.dest] ? s.dest : 'forest', blanks: s.blanks || {}, waiting: !!s.waiting, sample: false }));
 }
 const sampleT = (s) => ({ ...s, sample: true, waiting: false });
 function placedSamples() { const p = placed(); return SAMPLES.filter(s => p[s.id]).map(sampleT); }
@@ -553,12 +600,12 @@ function cardLines(t, opts = {}) {
   const rows = [
     { n: 1, parts: ['Hello! My name is ', { b: t.name || '' }, '.'] },
     { n: 2, parts: ['I am ', B(b.age), ' years old. I am from ', B(b.from), '.'] },
-    { n: 3, parts: ['I love ', B(b.love1), ' and ', B(b.love2), '.'] },
+    { n: 3, parts: ['I love ', B(b.love1), ...(t.sample || clean(b.love2) ? [' and ', B(b.love2)] : []), '.'] },
     { n: 4, parts: ['I don’t like ', B(b.dislike), '.'] },
     { n: 5, parts: ['My favorite activity is ', B(b.activity), '.'] },
-    { n: 6, parts: ['In my bag, I have ', B(b.bag1), ' and ', B(b.bag2), '.'] },
+    { n: 6, parts: ['In my bag, I have ', B(b.bag1), ...(t.sample || clean(b.bag2) ? [' and ', B(b.bag2)] : []), '.'] },
   ];
-  if (!opts.hide7) rows.push({ n: 7, parts: ['I want to go to the ', { b: PLACES[t.dest] ? t.dest : '' }, ' because ', B(b.because), '.'] });
+  if (!opts.hide7) rows.push({ n: 7, parts: ['I want to go to the ', { b: PLACES[t.dest] ? t.dest : '' }, ...(t.sample || clean(b.because) ? [' because ', B(b.because)] : []), '.'] });
   const ex = String(b.extra || '').trim().slice(0, 160);
   return { rows, challenge: ex ? (/[.!?]$/.test(ex) ? ex : ex + '.') : '' };
 }
@@ -631,12 +678,15 @@ function slotPos(key, i) { const [cx, cy] = PLACES[key].slot; const r = Math.flo
 function waitPos(i) { const r = Math.floor(i / 6), c = i % 6; return [AIRPORT[0] - 125 + c * 50, AIRPORT[1] - 74 - r * 46]; }
 function tokenFace(g, t, r) {
   if (t.sample) { const cg = sv('g', { 'clip-path': `url(#clip-${r})` }); cg.append(sv('use', { href: '#char-' + t.id, x: -r * 1.55, y: -r * 1.2, width: r * 3.1, height: r * 3.1 * 290 / 200 })); g.append(cg); return; }
-  const src = imgSrc(t);
-  const fallback = () => { const e = sv('text', { class: 'emoji', y: 2, 'font-size': Math.round(r * 1.2) }); e.textContent = '🧳'; g.append(e); };
-  if (!src) return fallback();
-  const img = sv('image', { href: src, x: -r + 4, y: -r + 4, width: (r - 4) * 2, height: (r - 4) * 2, preserveAspectRatio: 'xMidYMid meet' });
-  img.addEventListener('error', () => { img.remove(); fallback(); });
-  g.append(img);
+  const src = faceSrc(t);
+  if (!src) {
+    g.append(sv('circle', { r: r - 3, fill: (PLACES[t.dest] || PLACES.forest).color }));
+    const e = sv('text', { y: 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-family': 'Chewy, "Comic Sans MS", cursive', 'font-size': Math.round(r * 1.25), fill: '#FFFFFF', stroke: '#000', 'stroke-width': 3, 'paint-order': 'stroke' });
+    e.textContent = initial(t); g.append(e); return;
+  }
+  const cg = sv('g', { 'clip-path': `url(#clip-${r})` });
+  const img = sv('image', { href: src, x: -r, y: -r, width: r * 2, height: r * 2, preserveAspectRatio: 'xMidYMin slice' });
+  cg.append(img); g.append(cg);
 }
 function makeToken(t, x, y, r = 22, extra = '') {
   const g = sv('g', { class: 'token ' + extra, transform: `translate(${x} ${y})`, tabindex: 0, role: 'button', 'aria-label': t.name || 'Traveler' });
@@ -866,13 +916,24 @@ function renderScene(key, selectedId) {
     const fig = sv('g', { filter: 'url(#sticker)' });
     if (t.sample) fig.append(sv('use', { href: '#char-' + t.id, x: -88, y: FEET - 258, width: 176, height: 255 }));
     else {
-      const src = imgSrc(t);
-      if (src) { const img = sv('image', { href: src, x: -105, y: FEET - 250, width: 210, height: 250, preserveAspectRatio: 'xMidYMax meet' }); img.addEventListener('error', () => { img.remove(); const e = sv('text', { x: 0, y: FEET - 10, 'text-anchor': 'middle', 'font-size': 150 }); e.textContent = '🧳'; fig.append(e); }); fig.append(img); }
+      const src = imgSrc(t), art = drawSrc(t);
+      if (src) fig.append(sv('image', { href: src, x: -105, y: FEET - 250, width: 210, height: 250, preserveAspectRatio: 'xMidYMax meet' }));
+      else if (art) {
+        // landscape drawing: show it as a postcard on a little stake
+        g.append(sv('rect', { x: -6, y: FEET - 70, width: 12, height: 74, rx: 4, fill: '#B9783F', stroke: '#000', 'stroke-width': 4 }));
+        const card = sv('g', { transform: `rotate(${(t.no || 0) % 2 ? 3 : -3} 0 ${FEET - 150})` });
+        card.append(sv('rect', { x: -112, y: FEET - 238, width: 230, height: 182, rx: 6, fill: '#000' }));
+        card.append(sv('rect', { x: -118, y: FEET - 244, width: 230, height: 182, rx: 6, fill: '#FFFFFF', stroke: '#000', 'stroke-width': 4 }));
+        card.append(sv('image', { href: art, x: -108, y: FEET - 234, width: 210, height: 162, preserveAspectRatio: 'xMidYMid slice' }));
+        card.append(sv('rect', { x: -108, y: FEET - 234, width: 210, height: 162, fill: 'none', stroke: '#000', 'stroke-width': 2 }));
+        card.append(sv('rect', { x: -38, y: FEET - 256, width: 70, height: 22, transform: `rotate(-5 0 ${FEET - 245})`, fill: 'rgba(255,229,59,.92)', stroke: 'rgba(0,0,0,.55)', 'stroke-width': 2 }));
+        g.append(card);
+      }
       else { const e = sv('text', { x: 0, y: FEET - 10, 'text-anchor': 'middle', 'font-size': 150 }); e.textContent = '🧳'; fig.append(e); }
     }
     g.append(fig);
     const sel = selectedId != null && t.id === selectedId;
-    const nm = (t.name || 'Traveler').slice(0, 14);
+    const nm = (t.name || 'Traveler').slice(0, 16);
     const tw = Math.max(120, nm.length * 17 + 36);
     g.append(sv('rect', { x: -tw / 2 + 4, y: FEET + 22, width: tw, height: 44, rx: 8, fill: '#000' }));
     g.append(sv('rect', { class: 'tag', x: -tw / 2, y: FEET + 17, width: tw, height: 44, rx: 8, fill: sel ? '#FFE53B' : '#FFFFFF', stroke: '#000', 'stroke-width': 4 }));
@@ -897,11 +958,17 @@ function showScene(key, selectedId, scrollTo) {
   $('board').style.display = 'none';
   $('sceneScroll').hidden = false; $('sceneUi').hidden = false;
   const { scale } = renderScene(key, selectedId);
+  updateArrows();
   const sc = $('sceneScroll');
   if (scrollTo != null) {
     const list = travelersIn(key), i = list.findIndex(t => t.id === scrollTo);
     if (i >= 0) sc.scrollTo({ left: Math.max(0, (FIRST_X + i * GAP) * scale - sc.clientWidth / 2), behavior: reduceMotion ? 'auto' : 'smooth' });
   }
+}
+function updateArrows() {
+  const s = $('sceneScroll'), max = s.scrollWidth - s.clientWidth;
+  $('scrollLeft').disabled = s.scrollLeft <= 2; $('scrollRight').disabled = s.scrollLeft >= max - 2;
+  $('scrollLeft').style.visibility = $('scrollRight').style.visibility = max > 2 ? '' : 'hidden';
 }
 function hideScene() { $('board').style.display = ''; $('sceneScroll').hidden = true; $('sceneUi').hidden = true; }
 
@@ -924,7 +991,8 @@ function charSvg(id, viewBox) {
 function avatarFor(t) {
   const a = el('div', { class: 'avatar', 'aria-hidden': 'true' });
   if (t.sample) a.append(charSvg(t.id, '40 14 120 120'));
-  else { const src = imgSrc(t); if (src) { const img = el('img', { src, alt: '' }); img.addEventListener('error', () => { a.textContent = '🧳'; }); a.append(img); } else a.textContent = '🧳'; }
+  else { const src = faceSrc(t); if (src) { a.classList.add('cut'); a.append(el('img', { src, alt: '' })); }
+    else { a.classList.add('badge'); a.style.background = (PLACES[t.dest] || PLACES.forest).color; a.append(el('span', { class: 'hand outline-text', text: initial(t) })); } }
   return a;
 }
 function polaroids(t) {
@@ -987,10 +1055,13 @@ function renderMapPanel(p) {
   if (v.type === 'place') return renderPlacePanel(p, v.key);
   if (v.type === 'traveler') return renderTravelerPanel(p, v.t);
   if (v.type === 'airport') return renderAirportPanel(p);
+  if (v.type === 'all') return renderAllPanel(p);
   p.append(el('h2', { class: 'hand', style: 'margin:0;font-size:34px', text: currentClass().name }));
   p.append(el('p', { class: 'def', text: 'Tap a place to visit it and meet the travelers.' }));
   const list = el('div', { class: 'place-list' });
   for (const key of ORDER) { const P = PLACES[key]; list.append(el('button', { class: 'place-row', type: 'button', onclick: () => openPlace(key) }, el('span', { class: 'dot', style: `background:${P.color}` }), el('span', { class: 'nm hand', text: P.name }), el('span', { class: 'ct', text: String(travelersIn(key).length) }))); }
+  const kids = students();
+  if (kids.length) list.append(el('button', { class: 'place-row all-row', type: 'button', onclick: openAll }, el('span', { class: 'dot', style: 'background:var(--hot)' }), el('span', { class: 'nm hand', text: 'All travelers' }), el('span', { class: 'ct', text: String(kids.length) })));
   const w = atAirport().length;
   if (w) list.append(el('button', { class: 'place-row', type: 'button', onclick: openAirport }, el('span', { class: 'dot', style: 'background:var(--yellow)' }), el('span', { class: 'nm hand', text: 'Airport' }), el('span', { class: 'ct', text: String(w) })));
   p.append(list);
@@ -1004,6 +1075,14 @@ function renderPlacePanel(p, key) {
   p.append(el('p', { class: 'note', style: 'margin:0 0 8px', text: `${list.length} ${list.length === 1 ? 'visitor' : 'visitors'}. Tap one to read about them.` }));
   p.append(el('div', { class: 'gallery' }, ...list.map(t => el('button', { class: 'tile', type: 'button', onclick: () => { S.view = { type: 'traveler', key, t }; renderPanel(); showScene(key, t.id, t.id); } }, avatarFor(t), el('span', { class: 'nm', text: t.name })))));
 }
+function renderAllPanel(p) {
+  const list = students();
+  p.append(el('button', { class: 'back', type: 'button', text: '◀ All places', onclick: goHome }));
+  p.append(el('h2', { class: 'hand', style: 'margin:0;font-size:36px', text: 'All travelers' }));
+  p.append(el('p', { class: 'def', text: `${currentClass().name}, in card-number order. Tap one, then use ◀ ▶ or the arrow keys to go through them all.` }));
+  p.append(el('div', { class: 'gallery' }, ...list.map(t => el('button', { class: 'tile', type: 'button', onclick: () => openTraveler(t, 'all') }, avatarFor(t), el('span', { class: 'nm', text: t.name }), el('span', { class: 'where pix' }, el('span', { class: 'mini', style: `background:${PLACES[t.dest].color}` }), t.dest)))));
+  if (list.length) p.append(el('div', { class: 'row-actions' }, el('button', { class: 'btn primary', type: 'button', text: `▶ Start with ${list[0].name}`, onclick: () => openTraveler(list[0], 'all') })));
+}
 function renderAirportPanel(p) {
   p.append(el('button', { class: 'back', type: 'button', text: '◀ All places', onclick: goHome }));
   p.append(el('h2', { class: 'hand', style: 'margin:0;font-size:36px', text: 'Airport' }));
@@ -1013,15 +1092,24 @@ function renderAirportPanel(p) {
 }
 function renderTravelerPanel(p, t) {
   const P = PLACES[t.dest];
-  p.append(el('button', { class: 'back', type: 'button', text: t.waiting ? '◀ Airport' : `◀ ${P.name}`, onclick: () => { if (t.waiting) openAirport(); else openPlace(t.dest); } }));
+  const fromAll = S.view.from === 'all';
+  const head = el('div', { class: 'card-nav' }, el('button', { class: 'back', type: 'button', text: fromAll ? '◀ All travelers' : t.waiting ? '◀ Airport' : `◀ ${P.name}`, onclick: () => { if (fromAll) openAll(); else if (t.waiting) openAirport(); else openPlace(t.dest); } }));
+  if (!t.sample) {
+    const list = students(), i = list.findIndex(x => x.id === t.id);
+    head.append(el('div', { class: 'stepper' },
+      el('button', { class: 'btn small', type: 'button', 'aria-label': 'Previous traveler', disabled: i <= 0 ? true : null, onclick: () => stepTraveler(-1) }, '◀'),
+      el('span', { class: 'pix', text: `${i + 1} of ${list.length}` }),
+      el('button', { class: 'btn small yellow', type: 'button', 'aria-label': 'Next traveler', disabled: i >= list.length - 1 ? true : null, onclick: () => stepTraveler(1) }, '▶')));
+  }
+  p.append(head);
   const card = el('div', { class: 'tcard' });
-  card.append(el('div', { class: 'tcard-head' }, el('span', { class: 'hand tcard-title', text: 'My Traveler' }), el('span', { class: 'note', text: t.waiting ? 'Waiting at the airport' : `Visiting the ${t.dest}` })));
+  card.append(el('div', { class: 'tcard-head' }, el('span', { class: 'hand tcard-title', text: t.sample ? 'My Traveler' : t.name }), el('span', { class: 'note', text: (t.no ? `No. ${t.no} · ` : '') + (t.waiting ? 'Waiting at the airport' : `Visiting the ${t.dest}`) })));
   card.append(el('div', { class: 'tab pix', text: '1. About my traveler' }));
   card.append(renderCardLines(t, { ticks: true }));
   card.append(el('div', { class: 'tab pix', text: '2. Draw your traveler' }));
   const pic = el('div', { class: 'draw-box' });
   if (t.sample) pic.append(charSvg(t.id, '0 0 200 290'));
-  else { const src = imgSrc(t); if (src) { const img = el('img', { src, alt: `${t.name}’s drawing` }); img.addEventListener('error', () => { pic.textContent = '🧳'; }); pic.append(img); } else pic.textContent = '🧳'; }
+  else { const src = drawSrc(t); if (src) { const img = el('img', { src, alt: `${t.name}’s drawing` }); img.addEventListener('error', () => { pic.textContent = '🧳'; }); pic.append(img); } else pic.textContent = '🧳'; }
   card.append(pic);
   const ch = challengeNode(t); if (ch) card.append(ch);
   const pics = polaroids(t); if (pics) { card.append(el('div', { class: 'tab pix', text: '3. Trip photos' })); card.append(pics); }
@@ -1037,9 +1125,15 @@ function pressMenu() { $('modePlay').setAttribute('aria-pressed', String(S.mode 
 function setMode(m) { S.mode = m; S.result = null; S.sel = null; S.hint = false; stopTimer(); S.view = { type: 'home' }; pressMenu(); renderAll(); }
 function enterMap() { if (S.mode !== 'map') { S.mode = 'map'; S.result = null; S.sel = null; stopTimer(); pressMenu(); } }
 function goHome() { S.view = { type: 'home' }; renderAll(); }
-function openPlace(key) { if (S.busyAnim) return; enterMap(); S.view = { type: 'place', key }; renderAll(); }
+function openPlace(key) { if (S.busyAnim) return; enterMap(); S.view = { type: 'place', key }; renderAll(); $('sceneScroll').scrollLeft = 0; updateArrows(); }
 function openAirport() { if (S.busyAnim || S.mode === 'play') return; S.view = { type: 'airport' }; renderAll(); }
-function openTraveler(t) { if (S.busyAnim) return; enterMap(); S.view = { type: 'traveler', key: t.dest, t }; renderAll(); if (!t.waiting) showScene(t.dest, t.id, t.id); }
+function openTraveler(t, from) { if (S.busyAnim) return; enterMap(); S.view = { type: 'traveler', key: t.dest, t, from }; renderAll(); if (!t.waiting) showScene(t.dest, t.id, t.id); }
+function openAll() { if (S.busyAnim) return; enterMap(); S.view = { type: 'all' }; renderAll(); }
+function stepTraveler(d) {
+  const v = S.view; if (v.type !== 'traveler' || v.t.sample) return;
+  const list = students(), i = list.findIndex(x => x.id === v.t.id), n = list[i + d];
+  if (n) openTraveler(n, v.from);
+}
 function renderAll() {
   renderSigns(); renderTokens(); renderPanel();
   const v = S.view;
@@ -1093,6 +1187,8 @@ function wire() {
   $('newClassName').addEventListener('keydown', (e) => { if (e.key === 'Enter') addClass(); });
   $('resetGame').addEventListener('click', () => { resetGame(); $('teacherDlg').close(); });
   $('sceneBack').addEventListener('click', goHome);
+  $('sceneScroll').addEventListener('scroll', updateArrows, { passive: true });
+  document.addEventListener('keydown', (e) => { if (document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') stepTraveler(1); else if (e.key === 'ArrowLeft') stepTraveler(-1); });
   $('scrollLeft').addEventListener('click', () => { const s = $('sceneScroll'); s.scrollBy({ left: -s.clientWidth * .7, behavior: reduceMotion ? 'auto' : 'smooth' }); });
   $('scrollRight').addEventListener('click', () => { const s = $('sceneScroll'); s.scrollBy({ left: s.clientWidth * .7, behavior: reduceMotion ? 'auto' : 'smooth' }); });
   let rz = null;
