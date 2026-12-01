@@ -246,6 +246,16 @@ dialog::backdrop { background: rgba(20, 4, 40, .6); }
 .stepper { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; }
 .stepper .btn { width: 44px; height: 38px; padding: 0; box-shadow: 2px 2px 0 #000; }
 .place-row.all-row { background: #FFE0F4; }
+.flag { display: inline-block; width: 30px; height: 20px; border: 2px solid #000; border-radius: 3px; overflow: hidden; box-shadow: 2px 2px 0 #000; background: #FFFFFF; vertical-align: -3px; flex: none; }
+.flag svg { display: block; width: 100%; height: 100%; }
+.flag.inline { margin-left: 7px; width: 27px; height: 18px; }
+.nowrap { white-space: nowrap; }
+.flag.big { width: 42px; height: 28px; }
+.title-wrap { display: inline-flex; align-items: center; gap: 10px; }
+.av-wrap { position: relative; display: inline-block; line-height: 0; }
+.av-wrap .flag.corner { position: absolute; right: -8px; bottom: -2px; width: 28px; height: 19px; }
+.tcard .by { margin: -2px 0 4px; font-size: 18px; color: #5B4A75; }
+.tcard .by strong { color: #150826; }
 .scroll-btn:active { transform: translate(2px, calc(-50% + 2px)); }
 .scroll-btn:disabled { opacity: .35; cursor: default; }
 .scroll-btn:disabled:active { transform: translateY(-50%); box-shadow: 3px 3px 0 #000; }
@@ -477,33 +487,33 @@ dialog::backdrop { background: rgba(20, 4, 40, .6); }
 // =====================================================================
 const CLASSES = [
   { id: 'm2-10', name: 'M2/10', students: [
-    {'no': 23, 'name': 'Ploy', 'dest': 'lake', 'drawing': 'travelers/m2-10/ploy-drawing.jpg', 'scan': 'scans/m2-10/ploy.jpg', 'blanks': {'age': '14', 'love1': 'soaking in water', 'love2': 'fish', 'dislike': 'hot weather', 'activity': 'soaking in water', 'bag1': 'fishing rods', 'bag2': 'clothes', 'because': 'it’s cool and comfortable', 'from': 'Thailand'}},
-    {'no': 4, 'name': 'John', 'dest': 'lake', 'image': 'travelers/m2-10/john.png', 'face': 'travelers/m2-10/john-face.png', 'drawing': 'travelers/m2-10/john-drawing.jpg', 'scan': 'scans/m2-10/john.jpg', 'blanks': {'age': '15', 'love1': 'cycling', 'love2': 'swimming', 'dislike': 'hot weather', 'activity': 'fishing', 'bag1': 'food', 'bag2': 'water', 'from': 'England'}},
-    {'no': 8, 'name': 'Ryu', 'dest': 'lake', 'drawing': 'travelers/m2-10/ryu-drawing.jpg', 'scan': 'scans/m2-10/ryu.jpg', 'blanks': {'age': '14', 'love1': 'sightseeing', 'love2': 'swimming', 'dislike': 'hot weather', 'activity': 'swimming', 'bag1': 'a swimsuit', 'bag2': 'goggles', 'because': 'it’s chill and quiet', 'extra': 'Big mountain with lake', 'from': 'Thailand'}},
-    {'no': 12, 'name': 'Foto', 'dest': 'desert', 'image': 'travelers/m2-10/foto.png', 'face': 'travelers/m2-10/foto-face.png', 'drawing': 'travelers/m2-10/foto-drawing.jpg', 'scan': 'scans/m2-10/foto.jpg', 'blanks': {'age': '14', 'love1': 'listening to music', 'love2': 'drawing', 'dislike': 'people that treat others less than human', 'activity': 'drawing', 'bag1': 'a sketchbook', 'bag2': 'a water bottle', 'because': 'Chile is a desert', 'extra': 'Not so empty desert', 'from': 'Thailand'}},
-    {'no': 11, 'name': 'Phatter', 'dest': 'river', 'drawing': 'travelers/m2-10/phatter-drawing.jpg', 'scan': 'scans/m2-10/phatter.jpg', 'blanks': {'age': '13', 'love1': 'water', 'love2': 'animals', 'dislike': 'the desert', 'activity': 'fishing', 'bag1': 'a fishing rod', 'bag2': 'a lure', 'because': 'it’s beautiful', 'extra': 'Water', 'from': 'Thailand'}},
-    {'no': 7, 'name': 'Arty', 'dest': 'forest', 'image': 'travelers/m2-10/arty.png', 'face': 'travelers/m2-10/arty-face.png', 'drawing': 'travelers/m2-10/arty-drawing.jpg', 'scan': 'scans/m2-10/arty.jpg', 'blanks': {'age': '13', 'love1': 'nature', 'love2': 'peaceful places', 'dislike': 'hot and dry places', 'activity': 'jogging', 'bag1': 'an axe', 'bag2': 'a tent', 'extra': 'I feel very happy!', 'from': 'Thailand'}},
-    {'no': null, 'name': 'Bank', 'dest': 'forest', 'image': 'travelers/m2-10/bank.png', 'face': 'travelers/m2-10/bank-face.png', 'drawing': 'travelers/m2-10/bank-drawing.jpg', 'scan': 'scans/m2-10/bank.jpg', 'blanks': {'age': '14', 'love1': 'hunting animals', 'love2': 'being patient', 'dislike': 'getting disturbed when I’m hunting', 'activity': 'shooting', 'bag1': 'a bolt-action rifle with 10+1', 'bag2': 'a bayonet', 'because': 'I can hunt animals without getting disturbed', 'extra': 'If you make even the slightest move, you’re dead', 'from': 'Thailand'}},
-    {'no': 5, 'name': 'Folk', 'dest': 'river', 'image': 'travelers/m2-10/folk.png', 'face': 'travelers/m2-10/folk-face.png', 'drawing': 'travelers/m2-10/folk-drawing.jpg', 'scan': 'scans/m2-10/folk.jpg', 'blanks': {'age': '13', 'love1': 'mountains', 'love2': 'rivers', 'dislike': 'the desert', 'activity': 'going for a walk', 'bag1': 'a coat', 'bag2': 'gloves', 'because': 'it has a good atmosphere', 'extra': 'I feel happy right now!', 'from': 'Thailand'}},
-    {'no': 19, 'name': 'Tonhom', 'dest': 'lake', 'image': 'travelers/m2-10/tonhom.png', 'face': 'travelers/m2-10/tonhom-face.png', 'drawing': 'travelers/m2-10/tonhom-drawing.jpg', 'scan': 'scans/m2-10/tonhom.jpg', 'blanks': {'age': '14', 'love1': 'taking photos', 'love2': 'sitting alone in silence', 'dislike': 'hot weather and chaos', 'activity': 'listening to music', 'bag1': 'earphones', 'bag2': 'a wallet', 'because': 'I enjoy peace and quiet', 'extra': 'I’m happy to go to the lake and stay alone!', 'from': 'Thailand'}},
-    {'no': 17, 'name': 'Tangmo', 'dest': 'river', 'drawing': 'travelers/m2-10/tangmo-drawing.jpg', 'scan': 'scans/m2-10/tangmo.jpg', 'blanks': {'age': '14', 'love1': 'Byeon Woo-seok', 'love2': 'watching K-dramas', 'dislike': 'avocado', 'activity': 'watching a concert', 'bag1': 'a camera', 'bag2': 'sunglasses', 'because': 'it’s beautiful', 'extra': 'I love river', 'from': 'Korea'}},
-    {'no': 21, 'name': 'Namnuea', 'dest': 'forest', 'drawing': 'travelers/m2-10/namnuea-drawing.jpg', 'scan': 'scans/m2-10/namnuea.jpg', 'blanks': {'age': '14', 'love1': 'arno', 'love2': 'sleeping', 'dislike': 'homework', 'activity': 'watching a concert', 'bag1': 'a water bottle', 'bag2': 'a tent', 'because': 'I like to see nature', 'extra': 'I love forest', 'from': 'Korea'}},
-    {'no': 26, 'name': 'Fortune', 'dest': 'river', 'image': 'travelers/m2-10/fortune.png', 'face': 'travelers/m2-10/fortune-face.png', 'drawing': 'travelers/m2-10/fortune-drawing.jpg', 'scan': 'scans/m2-10/fortune.jpg', 'blanks': {'age': '14', 'love1': 'silence', 'love2': 'cold weather', 'dislike': 'hot weather', 'activity': 'lying down', 'bag1': 'my jacket', 'bag2': 'my sketchbook', 'because': 'it’s quiet', 'extra': 'I’m human', 'from': 'Thailand'}},
-    {'no': 3, 'name': 'Orca', 'dest': 'lake', 'image': 'travelers/m2-10/orca.png', 'face': 'travelers/m2-10/orca-face.png', 'drawing': 'travelers/m2-10/orca-drawing.jpg', 'scan': 'scans/m2-10/orca.jpg', 'blanks': {'age': '14', 'love1': 'fishing', 'love2': 'swimming', 'dislike': 'hot weather', 'activity': 'swimming', 'bag1': 'a swimsuit', 'bag2': 'a fishing rod', 'because': 'it’s quiet', 'from': 'Thailand'}},
-    {'no': 6, 'name': 'Order', 'dest': 'river', 'image': 'travelers/m2-10/order.png', 'face': 'travelers/m2-10/order-face.png', 'drawing': 'travelers/m2-10/order-drawing.jpg', 'scan': 'scans/m2-10/order.jpg', 'blanks': {'age': '14', 'love1': 'sleeping', 'love2': 'eating', 'dislike': 'homework', 'activity': 'watching a concert', 'bag1': 'a camera', 'from': 'Thailand'}},
-    {'no': 11, 'name': 'Purit', 'dest': 'river', 'image': 'travelers/m2-10/purit.png', 'face': 'travelers/m2-10/purit-face.png', 'drawing': 'travelers/m2-10/purit-drawing.jpg', 'scan': 'scans/m2-10/purit.jpg', 'blanks': {'age': '14', 'love1': 'camping', 'love2': 'boating', 'dislike': 'Man United', 'activity': 'fishing', 'bag1': 'a tent', 'bag2': 'a flashlight', 'because': 'I like swimming and fishing', 'from': 'Thailand'}},
-    {'no': 22, 'name': 'Nori', 'dest': 'river', 'image': 'travelers/m2-10/nori.png', 'face': 'travelers/m2-10/nori-face.png', 'drawing': 'travelers/m2-10/nori-drawing.jpg', 'scan': 'scans/m2-10/nori.jpg', 'blanks': {'age': '14', 'love1': 'sleeping', 'love2': 'dolls', 'dislike': 'insects', 'activity': 'dancing', 'bag1': 'a blanket', 'bag2': 'a Yoda doll', 'because': 'I like playing in the water', 'from': 'Thailand'}},
-    {'no': null, 'name': 'Kawee', 'dest': 'forest', 'image': 'travelers/m2-10/kawee.png', 'face': 'travelers/m2-10/kawee-face.png', 'drawing': 'travelers/m2-10/kawee-drawing.jpg', 'scan': 'scans/m2-10/kawee.jpg', 'blanks': {'age': '14', 'love1': 'noodles', 'love2': 'weather', 'dislike': 'peppers', 'activity': 'flying a kite', 'bag1': 'food', 'bag2': 'a lighter', 'because': 'it’s beautiful', 'from': 'Thailand'}},
-    {'no': 24, 'name': 'Aungaing', 'dest': 'river', 'drawing': 'travelers/m2-10/aungaing-drawing.jpg', 'scan': 'scans/m2-10/aungaing.jpg', 'blanks': {'age': '13', 'love1': 'the beach', 'love2': 'mountains', 'dislike': 'the desert', 'activity': 'climbing', 'bag1': 'a map, a camera', 'bag2': 'bottles', 'because': 'I like nature', 'from': 'Thailand'}},
-    {'no': 16, 'name': 'Cartoon', 'dest': 'forest', 'image': 'travelers/m2-10/cartoon.png', 'face': 'travelers/m2-10/cartoon-face.png', 'drawing': 'travelers/m2-10/cartoon-drawing.jpg', 'scan': 'scans/m2-10/cartoon.jpg', 'blanks': {'age': '14', 'love1': 'sleeping', 'love2': 'playing games', 'dislike': 'snakes', 'activity': 'playing games', 'bag1': 'a blanket', 'bag2': 'a tent', 'because': 'I want to go and explore living things', 'from': 'Thailand'}},
-    {'no': 10, 'name': 'Phupha', 'dest': 'river', 'image': 'travelers/m2-10/phupha.png', 'face': 'travelers/m2-10/phupha-face.png', 'drawing': 'travelers/m2-10/phupha-drawing.jpg', 'scan': 'scans/m2-10/phupha.jpg', 'blanks': {'age': '13', 'love1': 'cold weather', 'love2': 'DIY', 'dislike': 'homework', 'activity': 'DIY', 'bag1': 'a swimsuit', 'bag2': 'a pencil', 'because': 'I want to play in the water', 'from': 'Thailand'}},
-    {'no': 25, 'name': 'Pang', 'dest': 'forest', 'image': 'travelers/m2-10/pang.png', 'face': 'travelers/m2-10/pang-face.png', 'drawing': 'travelers/m2-10/pang-drawing.jpg', 'scan': 'scans/m2-10/pang.jpg', 'blanks': {'age': '14', 'love1': 'sleeping', 'love2': 'taking photos', 'dislike': 'hot weather', 'activity': 'listening to music', 'bag1': 'a camera', 'bag2': 'water', 'because': 'it’s beautiful', 'extra': 'I’m cute', 'from': 'Thailand'}},
-    {'no': 27, 'name': 'Oun', 'dest': 'lake', 'drawing': 'travelers/m2-10/oun-drawing.jpg', 'scan': 'scans/m2-10/oun.jpg', 'blanks': {'age': '14', 'love1': 'swimming', 'love2': 'cold weather', 'dislike': 'hot weather', 'activity': 'swimming', 'bag1': 'water', 'bag2': 'goggles', 'because': 'I like swimming', 'extra': 'I’m happy to go to the lake', 'from': 'Thailand'}},
-    {'no': 20, 'name': 'Park Hyung-Thua', 'dest': 'lake', 'image': 'travelers/m2-10/park-hyung-thua.png', 'face': 'travelers/m2-10/park-hyung-thua-face.png', 'drawing': 'travelers/m2-10/park-hyung-thua-drawing.jpg', 'scan': 'scans/m2-10/park-hyung-thua.jpg', 'blanks': {'age': '14', 'love1': 'the sea', 'love2': 'mountains', 'dislike': 'the desert', 'activity': 'sightseeing', 'bag1': 'a camera', 'bag2': 'a cap', 'because': 'it is beautiful', 'extra': 'I love the lake', 'from': 'Thailand'}},
-    {'no': 30, 'name': 'August', 'dest': 'forest', 'image': 'travelers/m2-10/august.png', 'face': 'travelers/m2-10/august-face.png', 'drawing': 'travelers/m2-10/august-drawing.jpg', 'scan': 'scans/m2-10/august.jpg', 'blanks': {'age': '14', 'love1': 'hiking', 'love2': 'camping', 'dislike': 'reptiles', 'activity': 'taking photos', 'bag1': 'a water bottle', 'bag2': 'a tent', 'because': 'I like to see nature', 'extra': 'I am excited for my trip', 'from': 'Thailand'}},
-    {'no': 29, 'name': 'Bella', 'dest': 'lake', 'image': 'travelers/m2-10/bella.png', 'face': 'travelers/m2-10/bella-face.png', 'drawing': 'travelers/m2-10/bella-drawing.jpg', 'scan': 'scans/m2-10/bella.jpg', 'blanks': {'age': '14', 'love1': 'swimming', 'love2': 'mountains', 'dislike': 'fast water', 'activity': 'swimming', 'bag1': 'a swim ring', 'bag2': 'goggles', 'because': 'I like swimming and mountains', 'extra': 'I love water', 'from': 'Thailand'}},
-    {'no': 13, 'name': 'Just', 'dest': 'forest', 'image': 'travelers/m2-10/just.png', 'face': 'travelers/m2-10/just-face.png', 'drawing': 'travelers/m2-10/just-drawing.jpg', 'scan': 'scans/m2-10/just.jpg', 'blanks': {'age': '14', 'love1': 'camping', 'love2': 'hiking', 'dislike': 'fast-moving water', 'activity': 'flying a kite', 'bag1': 'a tent', 'bag2': 'a flashlight', 'because': 'it is beautiful', 'from': 'Thailand'}},
-    {'no': 18, 'name': 'Meen', 'dest': 'lake', 'drawing': 'travelers/m2-10/meen-drawing.jpg', 'scan': 'scans/m2-10/meen.jpg', 'blanks': {'age': '14', 'love1': 'drawing', 'love2': 'listening to music', 'dislike': 'worms', 'activity': 'taking photos', 'bag1': 'earphones', 'bag2': 'a wallet', 'because': 'it is very peaceful', 'extra': 'I feel comfortable when I am here', 'from': 'Thailand'}},
+    {'no': 23, 'name': 'Ploy', 'dest': 'lake', 'by': 'Thanatcha Saiaew', 'flag': 'th', 'image': 'travelers/m2-10/ploy.png', 'face': 'travelers/m2-10/ploy-face.png', 'drawing': 'travelers/m2-10/ploy-drawing.jpg', 'scan': 'scans/m2-10/ploy.jpg', 'blanks': {'age': '14', 'love1': 'soaking in water', 'love2': 'fish', 'dislike': 'hot weather', 'activity': 'soaking in water', 'bag1': 'fishing rods', 'bag2': 'clothes', 'because': 'it’s cool and comfortable', 'from': 'Thailand'}},
+    {'no': 4, 'name': 'John', 'dest': 'lake', 'by': 'Nattawee Thonosut', 'flag': 'gb-eng', 'image': 'travelers/m2-10/john.png', 'face': 'travelers/m2-10/john-face.png', 'drawing': 'travelers/m2-10/john-drawing.jpg', 'scan': 'scans/m2-10/john.jpg', 'blanks': {'age': '15', 'love1': 'cycling', 'love2': 'swimming', 'dislike': 'hot weather', 'activity': 'fishing', 'bag1': 'food', 'bag2': 'water', 'from': 'England'}},
+    {'no': 8, 'name': 'Ryu', 'dest': 'lake', 'by': 'Ryu', 'flag': 'th', 'image': 'travelers/m2-10/ryu.png', 'face': 'travelers/m2-10/ryu-face.png', 'drawing': 'travelers/m2-10/ryu-drawing.jpg', 'scan': 'scans/m2-10/ryu.jpg', 'blanks': {'age': '14', 'love1': 'sightseeing', 'love2': 'swimming', 'dislike': 'hot weather', 'activity': 'swimming', 'bag1': 'a swimsuit', 'bag2': 'goggles', 'because': 'it’s chill and quiet', 'extra': 'Big mountain with lake', 'from': 'Thailand'}},
+    {'no': 12, 'name': 'Foto', 'dest': 'desert', 'by': 'Foto', 'flag': 'th', 'image': 'travelers/m2-10/foto.png', 'face': 'travelers/m2-10/foto-face.png', 'drawing': 'travelers/m2-10/foto-drawing.jpg', 'scan': 'scans/m2-10/foto.jpg', 'blanks': {'age': '14', 'love1': 'listening to music', 'love2': 'drawing', 'dislike': 'people that treat others less than human', 'activity': 'drawing', 'bag1': 'a sketchbook', 'bag2': 'a water bottle', 'because': 'Chile is a desert', 'extra': 'Not so empty desert', 'from': 'Thailand'}},
+    {'no': 11, 'name': 'Phatter', 'dest': 'river', 'by': 'Phat Meesri', 'flag': 'th', 'image': 'travelers/m2-10/phatter.png', 'face': 'travelers/m2-10/phatter-face.png', 'drawing': 'travelers/m2-10/phatter-drawing.jpg', 'scan': 'scans/m2-10/phatter.jpg', 'blanks': {'age': '13', 'love1': 'water', 'love2': 'animals', 'dislike': 'the desert', 'activity': 'fishing', 'bag1': 'a fishing rod', 'bag2': 'a lure', 'because': 'it’s beautiful', 'extra': 'Water', 'from': 'Thailand'}},
+    {'no': 7, 'name': 'Arty', 'dest': 'forest', 'by': 'Arty', 'flag': 'th', 'image': 'travelers/m2-10/arty.png', 'face': 'travelers/m2-10/arty-face.png', 'drawing': 'travelers/m2-10/arty-drawing.jpg', 'scan': 'scans/m2-10/arty.jpg', 'blanks': {'age': '13', 'love1': 'nature', 'love2': 'peaceful places', 'dislike': 'hot and dry places', 'activity': 'jogging', 'bag1': 'an axe', 'bag2': 'a tent', 'extra': 'I feel very happy!', 'from': 'Thailand'}},
+    {'no': null, 'name': 'Bank', 'dest': 'forest', 'flag': 'th', 'image': 'travelers/m2-10/bank.png', 'face': 'travelers/m2-10/bank-face.png', 'drawing': 'travelers/m2-10/bank-drawing.jpg', 'scan': 'scans/m2-10/bank.jpg', 'blanks': {'age': '14', 'love1': 'hunting animals', 'love2': 'being patient', 'dislike': 'getting disturbed when I’m hunting', 'activity': 'shooting', 'bag1': 'a bolt-action rifle with 10+1', 'bag2': 'a bayonet', 'because': 'I can hunt animals without getting disturbed', 'extra': 'If you make even the slightest move, you’re dead', 'from': 'Thailand'}},
+    {'no': 5, 'name': 'Folk', 'dest': 'river', 'by': 'Thanadol Soma', 'flag': 'th', 'image': 'travelers/m2-10/folk.png', 'face': 'travelers/m2-10/folk-face.png', 'drawing': 'travelers/m2-10/folk-drawing.jpg', 'scan': 'scans/m2-10/folk.jpg', 'blanks': {'age': '13', 'love1': 'mountains', 'love2': 'rivers', 'dislike': 'the desert', 'activity': 'going for a walk', 'bag1': 'a coat', 'bag2': 'gloves', 'because': 'it has a good atmosphere', 'extra': 'I feel happy right now!', 'from': 'Thailand'}},
+    {'no': 19, 'name': 'Tonhom', 'dest': 'lake', 'by': 'Nayada Lekngam', 'flag': 'th', 'image': 'travelers/m2-10/tonhom.png', 'face': 'travelers/m2-10/tonhom-face.png', 'drawing': 'travelers/m2-10/tonhom-drawing.jpg', 'scan': 'scans/m2-10/tonhom.jpg', 'blanks': {'age': '14', 'love1': 'taking photos', 'love2': 'sitting alone in silence', 'dislike': 'hot weather and chaos', 'activity': 'listening to music', 'bag1': 'earphones', 'bag2': 'a wallet', 'because': 'I enjoy peace and quiet', 'extra': 'I’m happy to go to the lake and stay alone!', 'from': 'Thailand'}},
+    {'no': 17, 'name': 'Tangmo', 'dest': 'river', 'by': 'Khantharat Jantana', 'flag': 'kr', 'image': 'travelers/m2-10/tangmo.png', 'face': 'travelers/m2-10/tangmo-face.png', 'drawing': 'travelers/m2-10/tangmo-drawing.jpg', 'scan': 'scans/m2-10/tangmo.jpg', 'blanks': {'age': '14', 'love1': 'Byeon Woo-seok', 'love2': 'watching K-dramas', 'dislike': 'avocado', 'activity': 'watching a concert', 'bag1': 'a camera', 'bag2': 'sunglasses', 'because': 'it’s beautiful', 'extra': 'I love river', 'from': 'Korea'}},
+    {'no': 21, 'name': 'Namnuea', 'dest': 'forest', 'by': 'Nattarujar Phuttha', 'flag': 'kr', 'image': 'travelers/m2-10/namnuea.png', 'face': 'travelers/m2-10/namnuea-face.png', 'drawing': 'travelers/m2-10/namnuea-drawing.jpg', 'scan': 'scans/m2-10/namnuea.jpg', 'blanks': {'age': '14', 'love1': 'arno', 'love2': 'sleeping', 'dislike': 'homework', 'activity': 'watching a concert', 'bag1': 'a water bottle', 'bag2': 'a tent', 'because': 'I like to see nature', 'extra': 'I love forest', 'from': 'Korea'}},
+    {'no': 26, 'name': 'Fortune', 'dest': 'river', 'by': 'Fortune', 'flag': 'th', 'image': 'travelers/m2-10/fortune.png', 'face': 'travelers/m2-10/fortune-face.png', 'drawing': 'travelers/m2-10/fortune-drawing.jpg', 'scan': 'scans/m2-10/fortune.jpg', 'blanks': {'age': '14', 'love1': 'silence', 'love2': 'cold weather', 'dislike': 'hot weather', 'activity': 'lying down', 'bag1': 'my jacket', 'bag2': 'my sketchbook', 'because': 'it’s quiet', 'extra': 'I’m human', 'from': 'Thailand'}},
+    {'no': 3, 'name': 'Orca', 'dest': 'lake', 'by': 'Chawat Chujew', 'flag': 'th', 'image': 'travelers/m2-10/orca.png', 'face': 'travelers/m2-10/orca-face.png', 'drawing': 'travelers/m2-10/orca-drawing.jpg', 'scan': 'scans/m2-10/orca.jpg', 'blanks': {'age': '14', 'love1': 'fishing', 'love2': 'swimming', 'dislike': 'hot weather', 'activity': 'swimming', 'bag1': 'a swimsuit', 'bag2': 'a fishing rod', 'because': 'it’s quiet', 'from': 'Thailand'}},
+    {'no': 6, 'name': 'Order', 'dest': 'river', 'by': 'Thanakorn Chantaphan', 'flag': 'th', 'image': 'travelers/m2-10/order.png', 'face': 'travelers/m2-10/order-face.png', 'drawing': 'travelers/m2-10/order-drawing.jpg', 'scan': 'scans/m2-10/order.jpg', 'blanks': {'age': '14', 'love1': 'sleeping', 'love2': 'eating', 'dislike': 'homework', 'activity': 'watching a concert', 'bag1': 'a camera', 'from': 'Thailand'}},
+    {'no': 11, 'name': 'Purit', 'dest': 'river', 'by': 'Purit Chaiyakutn', 'flag': 'th', 'image': 'travelers/m2-10/purit.png', 'face': 'travelers/m2-10/purit-face.png', 'drawing': 'travelers/m2-10/purit-drawing.jpg', 'scan': 'scans/m2-10/purit.jpg', 'blanks': {'age': '14', 'love1': 'camping', 'love2': 'boating', 'dislike': 'Man United', 'activity': 'fishing', 'bag1': 'a tent', 'bag2': 'a flashlight', 'because': 'I like swimming and fishing', 'from': 'Thailand'}},
+    {'no': 22, 'name': 'Nori', 'dest': 'river', 'by': 'Thanaphon Thongkhu', 'flag': 'th', 'image': 'travelers/m2-10/nori.png', 'face': 'travelers/m2-10/nori-face.png', 'drawing': 'travelers/m2-10/nori-drawing.jpg', 'scan': 'scans/m2-10/nori.jpg', 'blanks': {'age': '14', 'love1': 'sleeping', 'love2': 'dolls', 'dislike': 'insects', 'activity': 'dancing', 'bag1': 'a blanket', 'bag2': 'a Yoda doll', 'because': 'I like playing in the water', 'from': 'Thailand'}},
+    {'no': null, 'name': 'Kawee', 'dest': 'forest', 'by': 'Kawee Sukananplasa', 'flag': 'th', 'image': 'travelers/m2-10/kawee.png', 'face': 'travelers/m2-10/kawee-face.png', 'drawing': 'travelers/m2-10/kawee-drawing.jpg', 'scan': 'scans/m2-10/kawee.jpg', 'blanks': {'age': '14', 'love1': 'noodles', 'love2': 'weather', 'dislike': 'peppers', 'activity': 'flying a kite', 'bag1': 'food', 'bag2': 'a lighter', 'because': 'it’s beautiful', 'from': 'Thailand'}},
+    {'no': 24, 'name': 'Aungaing', 'dest': 'river', 'by': 'Nanthiya Patchaprom', 'flag': 'th', 'image': 'travelers/m2-10/aungaing.png', 'face': 'travelers/m2-10/aungaing-face.png', 'drawing': 'travelers/m2-10/aungaing-drawing.jpg', 'scan': 'scans/m2-10/aungaing.jpg', 'blanks': {'age': '13', 'love1': 'the beach', 'love2': 'mountains', 'dislike': 'the desert', 'activity': 'climbing', 'bag1': 'a map, a camera', 'bag2': 'bottles', 'because': 'I like nature', 'from': 'Thailand'}},
+    {'no': 16, 'name': 'Cartoon', 'dest': 'forest', 'by': 'Apiwit Wannawat', 'flag': 'th', 'image': 'travelers/m2-10/cartoon.png', 'face': 'travelers/m2-10/cartoon-face.png', 'drawing': 'travelers/m2-10/cartoon-drawing.jpg', 'scan': 'scans/m2-10/cartoon.jpg', 'blanks': {'age': '14', 'love1': 'sleeping', 'love2': 'playing games', 'dislike': 'snakes', 'activity': 'playing games', 'bag1': 'a blanket', 'bag2': 'a tent', 'because': 'I want to go and explore living things', 'from': 'Thailand'}},
+    {'no': 10, 'name': 'Phupha', 'dest': 'river', 'by': 'Phupha Sakulmonsiri', 'flag': 'th', 'image': 'travelers/m2-10/phupha.png', 'face': 'travelers/m2-10/phupha-face.png', 'drawing': 'travelers/m2-10/phupha-drawing.jpg', 'scan': 'scans/m2-10/phupha.jpg', 'blanks': {'age': '13', 'love1': 'cold weather', 'love2': 'DIY', 'dislike': 'homework', 'activity': 'DIY', 'bag1': 'a swimsuit', 'bag2': 'a pencil', 'because': 'I want to play in the water', 'from': 'Thailand'}},
+    {'no': 25, 'name': 'Pang', 'dest': 'forest', 'by': 'Pang', 'flag': 'th', 'image': 'travelers/m2-10/pang.png', 'face': 'travelers/m2-10/pang-face.png', 'drawing': 'travelers/m2-10/pang-drawing.jpg', 'scan': 'scans/m2-10/pang.jpg', 'blanks': {'age': '14', 'love1': 'sleeping', 'love2': 'taking photos', 'dislike': 'hot weather', 'activity': 'listening to music', 'bag1': 'a camera', 'bag2': 'water', 'because': 'it’s beautiful', 'extra': 'I’m cute', 'from': 'Thailand'}},
+    {'no': 27, 'name': 'Oun', 'dest': 'lake', 'by': 'Pitchakorn Boonthom', 'flag': 'th', 'image': 'travelers/m2-10/oun.png', 'face': 'travelers/m2-10/oun-face.png', 'drawing': 'travelers/m2-10/oun-drawing.jpg', 'scan': 'scans/m2-10/oun.jpg', 'blanks': {'age': '14', 'love1': 'swimming', 'love2': 'cold weather', 'dislike': 'hot weather', 'activity': 'swimming', 'bag1': 'water', 'bag2': 'goggles', 'because': 'I like swimming', 'extra': 'I’m happy to go to the lake', 'from': 'Thailand'}},
+    {'no': 20, 'name': 'Park Hyung-Thua', 'dest': 'lake', 'by': 'Natcha Namboot (Nat)', 'flag': 'th', 'image': 'travelers/m2-10/park-hyung-thua.png', 'face': 'travelers/m2-10/park-hyung-thua-face.png', 'drawing': 'travelers/m2-10/park-hyung-thua-drawing.jpg', 'scan': 'scans/m2-10/park-hyung-thua.jpg', 'blanks': {'age': '14', 'love1': 'the sea', 'love2': 'mountains', 'dislike': 'the desert', 'activity': 'sightseeing', 'bag1': 'a camera', 'bag2': 'a cap', 'because': 'it is beautiful', 'extra': 'I love the lake', 'from': 'Thailand'}},
+    {'no': 30, 'name': 'August', 'dest': 'forest', 'by': 'Atitaya Saenthaweesuk', 'flag': 'th', 'image': 'travelers/m2-10/august.png', 'face': 'travelers/m2-10/august-face.png', 'drawing': 'travelers/m2-10/august-drawing.jpg', 'scan': 'scans/m2-10/august.jpg', 'blanks': {'age': '14', 'love1': 'hiking', 'love2': 'camping', 'dislike': 'reptiles', 'activity': 'taking photos', 'bag1': 'a water bottle', 'bag2': 'a tent', 'because': 'I like to see nature', 'extra': 'I am excited for my trip', 'from': 'Thailand'}},
+    {'no': 29, 'name': 'Bella', 'dest': 'lake', 'by': 'Bella', 'flag': 'th', 'image': 'travelers/m2-10/bella.png', 'face': 'travelers/m2-10/bella-face.png', 'drawing': 'travelers/m2-10/bella-drawing.jpg', 'scan': 'scans/m2-10/bella.jpg', 'blanks': {'age': '14', 'love1': 'swimming', 'love2': 'mountains', 'dislike': 'fast water', 'activity': 'swimming', 'bag1': 'a swim ring', 'bag2': 'goggles', 'because': 'I like swimming and mountains', 'extra': 'I love water', 'from': 'Thailand'}},
+    {'no': 13, 'name': 'Just', 'dest': 'forest', 'by': 'Just', 'flag': 'th', 'image': 'travelers/m2-10/just.png', 'face': 'travelers/m2-10/just-face.png', 'drawing': 'travelers/m2-10/just-drawing.jpg', 'scan': 'scans/m2-10/just.jpg', 'blanks': {'age': '14', 'love1': 'camping', 'love2': 'hiking', 'dislike': 'fast-moving water', 'activity': 'flying a kite', 'bag1': 'a tent', 'bag2': 'a flashlight', 'because': 'it is beautiful', 'from': 'Thailand'}},
+    {'no': 18, 'name': 'Meen', 'dest': 'lake', 'by': 'Chutikan Moha', 'flag': 'th', 'image': 'travelers/m2-10/meen.png', 'face': 'travelers/m2-10/meen-face.png', 'drawing': 'travelers/m2-10/meen-drawing.jpg', 'scan': 'scans/m2-10/meen.jpg', 'blanks': {'age': '14', 'love1': 'drawing', 'love2': 'listening to music', 'dislike': 'worms', 'activity': 'taking photos', 'bag1': 'earphones', 'bag2': 'a wallet', 'because': 'it is very peaceful', 'extra': 'I feel comfortable when I am here', 'from': 'Thailand'}},
   ] },
   { id: 'my-class', name: 'My class', students: [
     // { name: 'Anna', dest: 'forest', image: 'travelers/my-class/anna.png', scan: 'scans/my-class/anna.jpg',
@@ -578,7 +588,7 @@ function progress() { return store.get('tga-progress:' + S.classId, memory[S.cla
 function placed() { return progress().placed || {}; }
 function savePlaced(p) { const v = { placed: p }; memory[S.classId] = v; store.set('tga-progress:' + S.classId, v); }
 function students() {
-  return (currentClass().students || []).slice().sort((a, b) => (a.no == null ? 999 : a.no) - (b.no == null ? 999 : b.no)).map((s, i) => ({ ...s, id: 's' + i, name: String(s.name || 'Traveler').slice(0, 40), dest: PLACES[s.dest] ? s.dest : 'forest', blanks: s.blanks || {}, waiting: !!s.waiting, sample: false }));
+  return (currentClass().students || []).map((s, key) => ({ ...s, key })).sort((a, b) => (a.no == null ? 999 : a.no) - (b.no == null ? 999 : b.no)).map((s, i) => ({ ...s, id: 's' + s.key, name: String(s.name || 'Traveler').slice(0, 40), dest: PLACES[s.dest] ? s.dest : 'forest', blanks: s.blanks || {}, waiting: !!s.waiting, sample: false }));
 }
 const sampleT = (s) => ({ ...s, sample: true, waiting: false });
 function placedSamples() { const p = placed(); return SAMPLES.filter(s => p[s.id]).map(sampleT); }
@@ -623,7 +633,11 @@ function renderCardLines(t, opts = {}) {
   const c = cardLines(t, opts);
   if (c.legacy) return el('div', { class: 'card-lines' }, ...c.legacy.map(l => el('p', { text: l })));
   const box = el('div', { class: 'card-lines' });
-  for (const r of c.rows) box.append(el('p', {}, el('span', { class: 'n', text: r.n + '.' }), ...partsNodes(r.parts)));
+  for (const r of c.rows) {
+    const nodes = partsNodes(r.parts), fl = r.n === 2 ? flagNode(t, 'inline') : null;
+    if (fl && nodes[3]) nodes[3] = el('span', { class: 'nowrap' }, nodes[3], fl);
+    box.append(el('p', {}, el('span', { class: 'n', text: r.n + '.' }), ...nodes));
+  }
   if (opts.ticks && !opts.hide7) box.append(el('p', { class: 'ticks' }, ...ORDER.map(k => el('span', { class: 'tick' + (k === t.dest ? ' on' : ''), text: (k === t.dest ? '☑ ' : '☐ ') + k }))));
   if (opts.challengeInline && c.challenge) box.append(el('p', { class: 'chal' }, el('span', { class: 'n', text: '★' }), el('strong', { text: c.challenge })));
   return box;
@@ -934,11 +948,13 @@ function renderScene(key, selectedId) {
     g.append(fig);
     const sel = selectedId != null && t.id === selectedId;
     const nm = (t.name || 'Traveler').slice(0, 16);
-    const tw = Math.max(120, nm.length * 17 + 36);
+    const fcode = flagOf(t), natural = nm.length * 17 + 36;
+    const tw = Math.min(GAP - 16, Math.max(120, natural)), tfs = natural > tw ? Math.max(14, Math.floor(22 * (tw - 36) / (nm.length * 17))) : 22;
     g.append(sv('rect', { x: -tw / 2 + 4, y: FEET + 22, width: tw, height: 44, rx: 8, fill: '#000' }));
     g.append(sv('rect', { class: 'tag', x: -tw / 2, y: FEET + 17, width: tw, height: 44, rx: 8, fill: sel ? '#FFE53B' : '#FFFFFF', stroke: '#000', 'stroke-width': 4 }));
-    const label = sv('text', { x: 0, y: FEET + 40, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-family': 'Fredoka, "Arial Rounded MT Bold", sans-serif', 'font-size': 22, fill: '#000' });
+    const label = sv('text', { x: 0, y: FEET + 40, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-family': 'Fredoka, "Arial Rounded MT Bold", sans-serif', 'font-size': tfs, fill: '#000' });
     label.textContent = nm; g.append(label);
+    if (fcode) { const fg = sv('g', { transform: `translate(${-tw / 2 - 14} ${FEET + 4}) rotate(-8)` }); fg.append(sv('rect', { x: 3, y: 3, width: 33, height: 22, rx: 2, fill: '#000' })); const fs = sv('svg', { width: 33, height: 22, viewBox: '0 0 30 20', preserveAspectRatio: 'none' }); fs.innerHTML = FLAG_SVG[fcode] + '<rect width="30" height="20" fill="none" stroke="#000" stroke-width="2.4"/>'; fg.append(fs); g.append(fg); }
     if (sel) {
       const arrow = sv('g', { class: 'bob' });
       arrow.append(sv('polygon', { points: `-26,${FEET - 300} 26,${FEET - 300} 0,${FEET - 262}`, fill: '#FFE53B', stroke: '#000', 'stroke-width': 5, 'stroke-linejoin': 'round' }));
@@ -993,6 +1009,7 @@ function avatarFor(t) {
   if (t.sample) a.append(charSvg(t.id, '40 14 120 120'));
   else { const src = faceSrc(t); if (src) { a.classList.add('cut'); a.append(el('img', { src, alt: '' })); }
     else { a.classList.add('badge'); a.style.background = (PLACES[t.dest] || PLACES.forest).color; a.append(el('span', { class: 'hand outline-text', text: initial(t) })); } }
+  const fl = flagNode(t, 'corner'); if (fl) return el('span', { class: 'av-wrap' }, a, fl);
   return a;
 }
 function polaroids(t) {
@@ -1103,7 +1120,8 @@ function renderTravelerPanel(p, t) {
   }
   p.append(head);
   const card = el('div', { class: 'tcard' });
-  card.append(el('div', { class: 'tcard-head' }, el('span', { class: 'hand tcard-title', text: t.sample ? 'My Traveler' : t.name }), el('span', { class: 'note', text: (t.no ? `No. ${t.no} · ` : '') + (t.waiting ? 'Waiting at the airport' : `Visiting the ${t.dest}`) })));
+  card.append(el('div', { class: 'tcard-head' }, el('span', { class: 'title-wrap' }, el('span', { class: 'hand tcard-title', text: t.sample ? 'My Traveler' : t.name }), flagNode(t, 'big')), el('span', { class: 'note', text: (t.no ? `No. ${t.no} · ` : '') + (t.waiting ? 'Waiting at the airport' : `Visiting the ${t.dest}`) })));
+  if (!t.sample && t.by) card.append(el('p', { class: 'by' }, '✏️ Made by ', el('strong', { text: String(t.by).slice(0, 60) })));
   card.append(el('div', { class: 'tab pix', text: '1. About my traveler' }));
   card.append(renderCardLines(t, { ticks: true }));
   card.append(el('div', { class: 'tab pix', text: '2. Draw your traveler' }));
@@ -1116,9 +1134,71 @@ function renderTravelerPanel(p, t) {
   p.append(card);
   const actions = el('div', { class: 'row-actions' });
   const scan = !t.sample && scanSrc(t);
-  if (scan) actions.append(el('button', { class: 'btn small', type: 'button', text: 'See the scan', onclick: () => { $('photoImg').src = scan; $('photoDlg').showModal(); } }));
+  if (scan) actions.append(el('button', { class: 'btn small', type: 'button', text: 'See the scan', onclick: () => { $('photoImg').src = scan; $('photoTitle').textContent = t.by ? `${t.by}’s card` : 'Traveler card'; $('photoDlg').showModal(); } }));
   if (actions.childNodes.length) p.append(actions);
 }
+
+// ================= flags =================
+// Drawn in code so they always show, even offline. Static markup only.
+function star(cx, cy, r) {
+  let d = '';
+  for (let i = 0; i < 10; i++) {
+    const a = (-90 + i * 36) * Math.PI / 180, rr = i % 2 ? r * 0.382 : r;
+    d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ',' + (cy + rr * Math.sin(a)).toFixed(2);
+  }
+  return d + 'Z';
+}
+const KR_FLAG = (() => {
+  const tri = (cx, cy, rot, bars) => {
+    let s = `<g transform="translate(${cx.toFixed(2)} ${cy.toFixed(2)}) rotate(${rot})" fill="#000">`;
+    bars.forEach((solid, i) => {
+      const y = (i - 1) * 1.5 - 0.5;
+      s += solid ? `<rect x="-3" y="${y}" width="6" height="1"/>`
+                 : `<rect x="-3" y="${y}" width="2.75" height="1"/><rect x="0.25" y="${y}" width="2.75" height="1"/>`;
+    });
+    return s + '</g>';
+  };
+  const ux = 0.832, uy = 0.555, d = 10.5;
+  return '<g transform="scale(0.8333)"><rect width="36" height="24" fill="#FFFFFF"/>'
+    + '<g transform="rotate(33.69 18 12)"><circle cx="18" cy="12" r="6" fill="#0047A0"/><path d="M12,12A6,6 0 0 1 24,12A3,3 0 0 0 18,12A3,3 0 0 1 12,12Z" fill="#CD2E3A"/></g>'
+    + tri(18 - ux * d, 12 - uy * d, 123.69, [1, 1, 1]) + tri(18 + ux * d, 12 + uy * d, 123.69, [0, 0, 0])
+    + tri(18 + ux * d, 12 - uy * d, 56.31, [0, 1, 0]) + tri(18 - ux * d, 12 + uy * d, 56.31, [1, 0, 1]) + '</g>';
+})();
+const US_FLAG = (() => {
+  let s = '<rect width="30" height="20" fill="#FFFFFF"/>';
+  for (let i = 0; i < 13; i += 2) s += `<rect y="${(i * 20 / 13).toFixed(3)}" width="30" height="${(20 / 13).toFixed(3)}" fill="#B22234"/>`;
+  s += '<rect width="12" height="10.77" fill="#3C3B6E"/>';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) s += `<circle cx="${1.5 + c * 2.25}" cy="${1.6 + r * 2.5}" r="0.55" fill="#FFFFFF"/>`;
+  return s;
+})();
+const FLAG_SVG = {
+  th: '<rect width="30" height="20" fill="#A51931"/><rect y="3.33" width="30" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="30" height="6.66" fill="#2D2A4A"/>',
+  'gb-eng': '<rect width="30" height="20" fill="#FFFFFF"/><rect x="13" width="4" height="20" fill="#CE1124"/><rect y="8" width="30" height="4" fill="#CE1124"/>',
+  gb: '<rect width="30" height="20" fill="#012169"/><path d="M0,0 30,20M30,0 0,20" stroke="#FFFFFF" stroke-width="4"/><path d="M0,0 30,20M30,0 0,20" stroke="#C8102E" stroke-width="1.4"/><path d="M15,0V20M0,10H30" stroke="#FFFFFF" stroke-width="6"/><path d="M15,0V20M0,10H30" stroke="#C8102E" stroke-width="3.4"/>',
+  us: US_FLAG,
+  kr: KR_FLAG,
+  jp: '<rect width="30" height="20" fill="#FFFFFF"/><circle cx="15" cy="10" r="6" fill="#BC002D"/>',
+  cn: '<rect width="30" height="20" fill="#EE1C25"/><g fill="#FFFF00"><path d="' + star(5, 5, 3) + '"/><path d="' + star(10, 2, 1) + '"/><path d="' + star(12, 4, 1) + '"/><path d="' + star(12, 7, 1) + '"/><path d="' + star(10, 9, 1) + '"/></g>',
+  vn: '<rect width="30" height="20" fill="#DA251D"/><path d="' + star(15, 10.4, 6) + '" fill="#FFFF00"/>',
+  la: '<rect width="30" height="20" fill="#CE1126"/><rect y="5" width="30" height="10" fill="#002868"/><circle cx="15" cy="10" r="4" fill="#FFFFFF"/>',
+  id: '<rect width="30" height="20" fill="#FFFFFF"/><rect width="30" height="10" fill="#CE1126"/>',
+  de: '<rect width="30" height="20" fill="#FFCE00"/><rect width="30" height="13.33" fill="#DD0000"/><rect width="30" height="6.67" fill="#000000"/>',
+  fr: '<rect width="30" height="20" fill="#EF4135"/><rect width="20" height="20" fill="#FFFFFF"/><rect width="10" height="20" fill="#0055A4"/>',
+  it: '<rect width="30" height="20" fill="#CE2B37"/><rect width="20" height="20" fill="#FFFFFF"/><rect width="10" height="20" fill="#009246"/>',
+  cl: '<rect width="30" height="20" fill="#D52B1E"/><rect width="30" height="10" fill="#FFFFFF"/><rect width="10" height="10" fill="#0039A6"/><path d="' + star(5, 5, 3) + '" fill="#FFFFFF"/>',
+};
+const FLAG_LIST = [['th', 'Thailand'], ['gb-eng', 'England'], ['gb', 'United Kingdom'], ['us', 'United States'], ['kr', 'South Korea'], ['jp', 'Japan'],
+  ['cn', 'China'], ['vn', 'Vietnam'], ['la', 'Laos'], ['id', 'Indonesia'], ['de', 'Germany'], ['fr', 'France'], ['it', 'Italy'], ['cl', 'Chile']];
+const flagName = (code) => (FLAG_LIST.find(f => f[0] === code) || [, ''])[1];
+const flagOf = (t) => (t && !t.sample && Object.prototype.hasOwnProperty.call(FLAG_SVG, t.flag)) ? t.flag : null;
+const flagMarkup = (code) => `<svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${FLAG_SVG[code]}</svg>`;
+function flagNode(t, size) {
+  const code = flagOf(t); if (!code) return null;
+  const n = el('span', { class: 'flag' + (size ? ' ' + size : ''), role: 'img', 'aria-label': `Flag of ${flagName(code)}`, title: flagName(code) });
+  n.innerHTML = flagMarkup(code); // static flag art, no user data
+  return n;
+}
+
 
 // ================= navigation =================
 function pressMenu() { $('modePlay').setAttribute('aria-pressed', String(S.mode === 'play')); $('modeMap').setAttribute('aria-pressed', String(S.mode === 'map')); }
