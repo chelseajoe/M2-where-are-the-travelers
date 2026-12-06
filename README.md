@@ -1,14 +1,9 @@
 # Where are the Travelers?
 
-A board-game map for Unit 7 (On the Go), Part A, with student travelers for M2/10 and M2/11.
+A board-game map for Unit 7 (On the Go), Part A, with student travelers for M2.
 
 ## This is a single-file version
 Every picture (stickers, faces, drawings and scans) is packed inside `index.html`, so the whole game is this one file. There are no picture folders to upload.
-
-## Put it on GitHub Pages
-1. In your repository, **Add file → Upload files**, and drag in `index.html` (and this `README.md`). If GitHub asks, replace the old files. Commit.
-2. If you uploaded the old `travelers` and `scans` folders before, you can leave them or delete them; this version doesn't use them.
-3. In **Settings → Pages**, choose **Deploy from a branch**, `main`, `/ (root)`, and save. The game is live at `https://<your-username>.github.io/<repository-name>/` after a minute.
 
 ## Using it
 - Pick the class in the **Class** menu. In **Explore map**, tap **All travelers**, then use ◀ ▶ or the arrow keys to go through them in card-number order.
